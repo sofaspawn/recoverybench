@@ -16,62 +16,80 @@ from suite import tasks, packet, source, LANG
 def main():
     parser = argparse.ArgumentParser(description="RecoveryBench")
     sub = parser.add_subparsers(dest="cmd", required=True)
-    for label in ("list","test","audit","pilot"):
+    for label in ("list", "test", "audit", "pilot"):
         sub.add_parser(label)
-    for label in ("export","grade","reference"):
+    for label in ("export", "grade", "reference"):
         p = sub.add_parser(label)
-        p.add_argument("task",choices=tasks(),metavar="TASK")
+        p.add_argument("task", choices=tasks(), metavar="TASK")
         if label != "reference":
-            p.add_argument("path",type=Path)
+            p.add_argument("path", type=Path)
         if label == "grade":
-            p.add_argument("--visible",action="store_true")
-    sub.add_parser("scan").add_argument("corpus",type=Path,nargs="?")
-    for label in ("report","replay","assign","collect","run","humans"):
+            p.add_argument("--visible", action="store_true")
+    sub.add_parser("scan").add_argument("corpus", type=Path, nargs="?")
+    for label in ("report", "replay", "assign", "collect", "run", "humans"):
         p = sub.add_parser(label)
-        p.add_argument("folder",type=Path)
-        if label=="assign":
-            p.add_argument("language",choices=LANG)
-            p.add_argument("participant",type=int)
-        if label=="run":
-            p.add_argument("--endpoint",required=True)
-            p.add_argument("--models",required=True,nargs="+")
-            p.add_argument("--attempts",type=int,default=5)
-            p.add_argument("--tasks",nargs="+",choices=tasks(),metavar="TASK",default=tasks())
+        p.add_argument("folder", type=Path)
+        if label == "assign":
+            p.add_argument("language", choices=LANG)
+            p.add_argument("participant", type=int)
+        if label == "run":
+            p.add_argument("--endpoint", required=True)
+            p.add_argument("--models", required=True, nargs="+")
+            p.add_argument("--attempts", type=int, default=5)
+            p.add_argument(
+                "--tasks", nargs="+", choices=tasks(), metavar="TASK", default=tasks()
+            )
     a = parser.parse_args()
-    if a.cmd=="list":
-        print(*tasks(),sep="\n")
-    elif a.cmd=="test":
-        return subprocess.call([sys.executable,"-m","unittest","discover","-s","tests","-v"])
-    elif a.cmd=="audit":
+    if a.cmd == "list":
+        print(*tasks(), sep="\n")
+    elif a.cmd == "test":
+        return subprocess.call(
+            [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"]
+        )
+    elif a.cmd == "audit":
         with ThreadPoolExecutor(4) as pool:
-            for task, failed in pool.map(audit,tasks()):
-                print(task,*[f for f in failed if not f.startswith("trace")],flush=True)
+            for task, failed in pool.map(audit, tasks()):
+                print(
+                    task, *[f for f in failed if not f.startswith("trace")], flush=True
+                )
         print("60 faulty starts rejected, 15 reference programs passed.")
-    elif a.cmd=="export":
-        a.path.mkdir(parents=True,exist_ok=False)
-        for name,text in packet(a.task).items():
-            (a.path/name).write_text(text)
-    elif a.cmd=="reference":
-        print(source(a.task,True),end="")
-    elif a.cmd=="grade":
-        result=grade(a.task,a.path.read_text(),a.visible)
-        print(json.dumps(result,indent=2))
+    elif a.cmd == "export":
+        a.path.mkdir(parents=True, exist_ok=False)
+        for name, text in packet(a.task).items():
+            (a.path / name).write_text(text)
+    elif a.cmd == "reference":
+        print(source(a.task, True), end="")
+    elif a.cmd == "grade":
+        result = grade(a.task, a.path.read_text(), a.visible)
+        print(json.dumps(result, indent=2))
         return int(not result["passed"])
-    elif a.cmd=="run":
-        run(a.folder,a.models,a.attempts,a.tasks,a.endpoint)
-    elif a.cmd=="assign":
-        assign(a.folder,a.language,a.participant)
-    elif a.cmd=="collect":
+    elif a.cmd == "run":
+        run(a.folder, a.models, a.attempts, a.tasks, a.endpoint)
+    elif a.cmd == "assign":
+        assign(a.folder, a.language, a.participant)
+    elif a.cmd == "collect":
         collect(a.folder)
-    elif a.cmd=="humans":
-        rows = [r for path in a.folder.rglob("human.json") for r in json.loads(path.read_text())]
-        if not rows or len({(r["participant"],r["task"]) for r in rows})!=len(rows) or len({r["version"] for r in rows})!=1:
+    elif a.cmd == "humans":
+        rows = [
+            r
+            for path in a.folder.rglob("human.json")
+            for r in json.loads(path.read_text())
+        ]
+        if (
+            not rows
+            or len({(r["participant"], r["task"]) for r in rows}) != len(rows)
+            or len({r["version"] for r in rows}) != 1
+        ):
             parser.error("Need nonempty, unique, same-version human observations")
-        print(json.dumps(summarize(rows),indent=2))
+        print(json.dumps(summarize(rows), indent=2))
     else:
-        data = scan(a.corpus) if a.cmd=="scan" else (report if a.cmd=="report" else replay)(a.folder)
-        print(json.dumps(data,indent=2))
+        data = (
+            scan(a.corpus)
+            if a.cmd == "scan"
+            else (report if a.cmd == "report" else replay)(a.folder)
+        )
+        print(json.dumps(data, indent=2))
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     sys.exit(main())

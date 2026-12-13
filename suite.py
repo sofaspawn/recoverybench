@@ -1,4 +1,5 @@
 """Materialize a single blind work packet. Only this packet goes to the solver."""
+
 from pathlib import Path
 from itertools import product
 
@@ -51,15 +52,22 @@ def source(task, reference=False):
                 continue
         lines.append(line)
     if scenario != "ledger":
-        driver = "".join(line for line in driver.splitlines(True) if "balance" not in line)
+        driver = "".join(
+            line for line in driver.splitlines(True) if "balance" not in line
+        )
     return driver.replace("BODY", "\n".join(lines))
 
 
 def packet(task):
     lang, scenario, _ = task.split("-")
-    return {"issue.md": ISSUES[scenario] + FORMAT + "\n",
-            "main." + LANG[lang]: source(task),
-            "examples.txt": "\n".join(f"{s} => {oracle(scenario, s)}" for s in VISIBLE[scenario]) + "\n"}
+    return {
+        "issue.md": ISSUES[scenario] + FORMAT + "\n",
+        "main." + LANG[lang]: source(task),
+        "examples.txt": "\n".join(
+            f"{s} => {oracle(scenario, s)}" for s in VISIBLE[scenario]
+        )
+        + "\n",
+    }
 
 
 def oracle(scenario, trace):

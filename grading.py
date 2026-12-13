@@ -31,8 +31,9 @@ def cases(scenario, visible=False):
         rng = random.Random(971)
         for i in range(64):
             result[f"trace{i}"] = " ".join(
-                f"{rng.choice([1,1,2])} {rng.randint(1,5)} {rng.randint(1,20)}"
-                for _ in range(100 if i == 0 else 32))
+                f"{rng.choice([1, 1, 2])} {rng.randint(1, 5)} {rng.randint(1, 20)}"
+                for _ in range(100 if i == 0 else 32)
+            )
     return result
 
 
@@ -42,20 +43,31 @@ def grade(task, code, visible=False):
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / "submission"
         path.write_text(code)
-        p = subprocess.run([ROOT / "target/debug/recoverybench", lang, path],
-                           input=("\n".join(tests.values())+"\n").encode(), capture_output=True)
+        p = subprocess.run(
+            [ROOT / "target/debug/recoverybench", lang, path],
+            input=("\n".join(tests.values()) + "\n").encode(),
+            capture_output=True,
+        )
     if p.returncode in (125, 126, 127):
         raise RuntimeError(p.stderr.decode(errors="replace"))
     lines = p.stdout.decode(errors="replace").splitlines()
-    failed = [name for i, (name, s) in enumerate(tests.items())
-              if i >= len(lines) or lines[i] != oracle(scenario, s)]
+    failed = [
+        name
+        for i, (name, s) in enumerate(tests.items())
+        if i >= len(lines) or lines[i] != oracle(scenario, s)
+    ]
     if len(lines) > len(tests):
         failed.append("extra_output")
     if p.returncode:
         failed.append("execution")
-    return dict(passed=not failed, failed=failed, exit=p.returncode,
-                stderr=p.stderr.decode(errors="replace")[:2000] if p.returncode else "",
-                visible=not p.returncode and not any(x.startswith("example") or x=="extra_output" for x in failed))
+    return dict(
+        passed=not failed,
+        failed=failed,
+        exit=p.returncode,
+        stderr=p.stderr.decode(errors="replace")[:2000] if p.returncode else "",
+        visible=not p.returncode
+        and not any(x.startswith("example") or x == "extra_output" for x in failed),
+    )
 
 
 def audit(task):
@@ -64,14 +76,21 @@ def audit(task):
         checks.append((True, grade(task, source(task, True))))
     checks.append((False, grade(task, source(task))))
     for reference, result in checks:
-        if (result["exit"] or result["passed"] != reference or
-            (not reference and not set(result["failed"]).intersection(PROBES[task.split("-")[1]]))):
+        if (
+            result["exit"]
+            or result["passed"] != reference
+            or (
+                not reference
+                and not set(result["failed"]).intersection(PROBES[task.split("-")[1]])
+            )
+        ):
             raise RuntimeError((task, reference, result))
     return task, checks[-1][1]["failed"]
 
 
 if __name__ == "__main__":
     from concurrent.futures import ThreadPoolExecutor
+
     with ThreadPoolExecutor(4) as pool:
         for task, failures in pool.map(audit, tasks()):
             print(task, *[x for x in failures if not x.startswith("trace")], flush=True)
