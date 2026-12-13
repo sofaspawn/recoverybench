@@ -1,0 +1,14 @@
+        old = state.get(key, 0)
+        if op == 2:
+            value = old
+        else:
+@C|            state.pop(key, None)
+@P|            if old < arg:
+@P|                state.pop(key, None)
+@CG|            if arg in state.values():
+@MPR|            if old != arg and arg in state.values():
+@M|                state.pop(key, None)
+                value = 0
+            else:
+                state[key] = arg
+                value = 1

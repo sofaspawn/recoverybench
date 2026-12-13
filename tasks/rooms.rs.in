@@ -1,0 +1,17 @@
+            let old = *state.get(&key).unwrap_or(&0);
+            if op == 2 {
+                value = old;
+            } else {
+@C|                state.remove(&key);
+@P|                if old < arg {
+@P|                    state.remove(&key);
+@P|                }
+@CG|                if state.values().any(|&slot| slot == arg) {
+@MPR|                if old != arg && state.values().any(|&slot| slot == arg) {
+@M|                    state.remove(&key);
+                    value = 0;
+                } else {
+                    state.insert(key, arg);
+                    value = 1;
+                }
+            }

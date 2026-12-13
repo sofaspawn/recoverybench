@@ -1,0 +1,17 @@
+        const old = (state.get(key) ?? 0);
+        if (op === 2) {
+            value = old;
+        } else {
+@C|            state.delete(key);
+@P|            if (old < arg) {
+@P|                state.delete(key);
+@P|            }
+@CG|            if (Array.from(state.values()).includes(arg)) {
+@MPR|            if (old !== arg && Array.from(state.values()).includes(arg)) {
+@M|                state.delete(key);
+                value = 0;
+            } else {
+                state.set(key, arg);
+                value = 1;
+            }
+        }

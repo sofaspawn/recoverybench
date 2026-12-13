@@ -1,0 +1,21 @@
+            old := state[key]
+            if op == 2 {
+                value = old
+            } else {
+@C|                delete(state, key)
+@P|                if old < arg {
+@P|                    delete(state, key)
+@P|                }
+                occupied := false
+                for _, slot := range state {
+                    occupied = occupied || slot == arg
+                }
+@CG|                if occupied {
+@MPR|                if old != arg && occupied {
+@M|                    delete(state, key)
+                    value = 0
+                } else {
+                    state[key] = arg
+                    value = 1
+                }
+            }

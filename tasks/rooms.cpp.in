@@ -1,0 +1,17 @@
+            int old = (state.contains(key) ? state.at(key) : 0);
+            if (op == 2) {
+                value = old;
+            } else {
+@C|                state.erase(key);
+@P|                if (old < arg) {
+@P|                    state.erase(key);
+@P|                }
+@CG|                if (std::any_of(state.begin(), state.end(), [&](auto entry) { return entry.second == arg; })) {
+@MPR|                if (old != arg && std::any_of(state.begin(), state.end(), [&](auto entry) { return entry.second == arg; })) {
+@M|                    state.erase(key);
+                    value = 0;
+                } else {
+                    state[key] = arg;
+                    value = 1;
+                }
+            }
