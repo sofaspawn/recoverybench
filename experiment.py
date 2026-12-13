@@ -74,7 +74,10 @@ def parse(text):
 
 @lru_cache(None)
 def baseline(task):
-    return grade(task, source(task))["failed"]
+    result = grade(task, source(task))
+    if result["exit"] or result["passed"]:
+        raise RuntimeError(f"Invalid baseline for {task}: {result}")
+    return result["failed"]
 
 
 def score(task, code, visible=False):
@@ -132,7 +135,12 @@ def trial(folder, task, model, attempt, endpoint, call=request):
 
 
 def run(folder, models, attempts, selected, endpoint, seed=42):
-    if attempts < 1 or len(set(models)) != len(models) or not selected:
+    if (
+        attempts < 1
+        or len(set(models)) != len(models)
+        or not selected
+        or len(set(selected)) != len(selected)
+    ):
         raise ValueError("Require positive attempts, distinct models and tasks")
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / "manifest.json"
