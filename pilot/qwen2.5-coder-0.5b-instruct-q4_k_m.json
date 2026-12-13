@@ -1,0 +1,1502 @@
+[
+  {
+    "choices": [
+      "partial",
+      "regressed",
+      "reference",
+      "misleading",
+      "clean"
+    ],
+    "draws": [
+      "misleading",
+      "regressed",
+      "reference",
+      "reference",
+      "regressed"
+    ],
+    "probabilities": [
+      0.1223331823411017,
+      0.18071800155251994,
+      0.1725375119454065,
+      0.28091985233491046,
+      0.24349145182606133
+    ],
+    "successes": 2,
+    "task": "python-ledger-clean"
+  },
+  {
+    "choices": [
+      "partial",
+      "regressed",
+      "reference",
+      "misleading",
+      "clean"
+    ],
+    "draws": [
+      "partial",
+      "partial",
+      "reference",
+      "misleading",
+      "partial"
+    ],
+    "probabilities": [
+      0.1448916069461564,
+      0.18846051251985566,
+      0.21574228110682125,
+      0.3731391377653426,
+      0.07776646166182408
+    ],
+    "successes": 1,
+    "task": "python-ledger-misleading"
+  },
+  {
+    "choices": [
+      "partial",
+      "regressed",
+      "reference",
+      "misleading",
+      "clean"
+    ],
+    "draws": [
+      "reference",
+      "partial",
+      "regressed",
+      "regressed",
+      "regressed"
+    ],
+    "probabilities": [
+      0.3784622431655476,
+      0.2863580269618768,
+      0.13605107979884112,
+      0.15120653044775856,
+      0.04792211962597592
+    ],
+    "successes": 1,
+    "task": "python-ledger-partial"
+  },
+  {
+    "choices": [
+      "partial",
+      "regressed",
+      "reference",
+      "misleading",
+      "clean"
+    ],
+    "draws": [
+      "reference",
+      "regressed",
+      "reference",
+      "reference",
+      "partial"
+    ],
+    "probabilities": [
+      0.16259638792975417,
+      0.4159706699125925,
+      0.23703268435910935,
+      0.15498965685989732,
+      0.029410600938646496
+    ],
+    "successes": 3,
+    "task": "python-ledger-regressed"
+  },
+  {
+    "choices": [
+      "reference",
+      "clean",
+      "misleading",
+      "regressed",
+      "partial"
+    ],
+    "draws": [
+      "clean",
+      "clean",
+      "clean",
+      "regressed",
+      "clean"
+    ],
+    "probabilities": [
+      0.2089912681817867,
+      0.4007574538731459,
+      0.22362025140683936,
+      0.13133458825074362,
+      0.035296438287484556
+    ],
+    "successes": 0,
+    "task": "python-leases-clean"
+  },
+  {
+    "choices": [
+      "reference",
+      "clean",
+      "misleading",
+      "regressed",
+      "partial"
+    ],
+    "draws": [
+      "misleading",
+      "misleading",
+      "misleading",
+      "misleading",
+      "misleading"
+    ],
+    "probabilities": [
+      0.1202726483937809,
+      0.12133485409979641,
+      0.5683697504496146,
+      0.1487648735610137,
+      0.0412578734957944
+    ],
+    "successes": 0,
+    "task": "python-leases-misleading"
+  },
+  {
+    "choices": [
+      "reference",
+      "clean",
+      "misleading",
+      "regressed",
+      "partial"
+    ],
+    "draws": [
+      "regressed",
+      "partial",
+      "clean",
+      "clean",
+      "reference"
+    ],
+    "probabilities": [
+      0.1326271722196904,
+      0.15189354210356507,
+      0.19180461862656012,
+      0.21126361275593566,
+      0.31241105429424876
+    ],
+    "successes": 1,
+    "task": "python-leases-partial"
+  },
+  {
+    "choices": [
+      "reference",
+      "clean",
+      "misleading",
+      "regressed",
+      "partial"
+    ],
+    "draws": [
+      "partial",
+      "reference",
+      "regressed",
+      "regressed",
+      "regressed"
+    ],
+    "probabilities": [
+      0.1643353699403626,
+      0.14701380238059442,
+      0.18882395416607423,
+      0.40474557669990874,
+      0.09508129681306006
+    ],
+    "successes": 1,
+    "task": "python-leases-regressed"
+  },
+  {
+    "choices": [
+      "partial",
+      "reference",
+      "regressed",
+      "misleading",
+      "clean"
+    ],
+    "draws": [
+      "partial",
+      "regressed",
+      "clean",
+      "regressed",
+      "reference"
+    ],
+    "probabilities": [
+      0.16250564795725328,
+      0.17863011120659134,
+      0.20681680763392157,
+      0.19930391099432665,
+      0.2527435222079072
+    ],
+    "successes": 1,
+    "task": "python-rooms-clean"
+  },
+  {
+    "choices": [
+      "partial",
+      "reference",
+      "regressed",
+      "misleading",
+      "clean"
+    ],
+    "draws": [
+      "reference",
+      "misleading",
+      "clean",
+      "reference",
+      "clean"
+    ],
+    "probabilities": [
+      0.15108643974142397,
+      0.16696875961605,
+      0.22232659295660162,
+      0.29842862951840016,
+      0.1611895781675243
+    ],
+    "successes": 2,
+    "task": "python-rooms-misleading"
+  },
+  {
+    "choices": [
+      "partial",
+      "reference",
+      "regressed",
+      "misleading",
+      "clean"
+    ],
+    "draws": [
+      "reference",
+      "reference",
+      "reference",
+      "reference",
+      "regressed"
+    ],
+    "probabilities": [
+      0.36404502282679146,
+      0.25139280465434743,
+      0.16066129195059392,
+      0.15040181321092025,
+      0.07349906735734707
+    ],
+    "successes": 4,
+    "task": "python-rooms-partial"
+  },
+  {
+    "choices": [
+      "partial",
+      "reference",
+      "regressed",
+      "misleading",
+      "clean"
+    ],
+    "draws": [
+      "reference",
+      "clean",
+      "regressed",
+      "partial",
+      "regressed"
+    ],
+    "probabilities": [
+      0.12869489815904267,
+      0.14532109745264682,
+      0.5175386363391101,
+      0.14351368167695047,
+      0.06493168637225
+    ],
+    "successes": 1,
+    "task": "python-rooms-regressed"
+  },
+  {
+    "choices": [
+      "misleading",
+      "clean",
+      "partial",
+      "regressed",
+      "reference"
+    ],
+    "draws": [
+      "partial",
+      "misleading",
+      "partial",
+      "clean",
+      "partial"
+    ],
+    "probabilities": [
+      0.15852014236919215,
+      0.45946875494604766,
+      0.25131327665263575,
+      0.10188396292227694,
+      0.028813863109847435
+    ],
+    "successes": 0,
+    "task": "typescript-ledger-clean"
+  },
+  {
+    "choices": [
+      "misleading",
+      "clean",
+      "partial",
+      "regressed",
+      "reference"
+    ],
+    "draws": [
+      "partial",
+      "misleading",
+      "partial",
+      "clean",
+      "clean"
+    ],
+    "probabilities": [
+      0.4349766367547265,
+      0.2919864273205105,
+      0.13129652385687407,
+      0.10590994153486205,
+      0.035830470533026855
+    ],
+    "successes": 0,
+    "task": "typescript-ledger-misleading"
+  },
+  {
+    "choices": [
+      "misleading",
+      "clean",
+      "partial",
+      "regressed",
+      "reference"
+    ],
+    "draws": [
+      "partial",
+      "partial",
+      "regressed",
+      "partial",
+      "partial"
+    ],
+    "probabilities": [
+      0.09529156399027428,
+      0.1383768183639058,
+      0.616732801486789,
+      0.11460738393655288,
+      0.03499143222247797
+    ],
+    "successes": 0,
+    "task": "typescript-ledger-partial"
+  },
+  {
+    "choices": [
+      "misleading",
+      "clean",
+      "partial",
+      "regressed",
+      "reference"
+    ],
+    "draws": [
+      "regressed",
+      "regressed",
+      "partial",
+      "misleading",
+      "regressed"
+    ],
+    "probabilities": [
+      0.13146068943626008,
+      0.17903660152023032,
+      0.2232117986722486,
+      0.3760984249940242,
+      0.09019248537723688
+    ],
+    "successes": 0,
+    "task": "typescript-ledger-regressed"
+  },
+  {
+    "choices": [
+      "regressed",
+      "partial",
+      "reference",
+      "clean",
+      "misleading"
+    ],
+    "draws": [
+      "clean",
+      "partial",
+      "reference",
+      "clean",
+      "misleading"
+    ],
+    "probabilities": [
+      0.10527073614030281,
+      0.1734322710647101,
+      0.17341407824969735,
+      0.37943761279210164,
+      0.16844530175318814
+    ],
+    "successes": 1,
+    "task": "typescript-leases-clean"
+  },
+  {
+    "choices": [
+      "regressed",
+      "partial",
+      "reference",
+      "clean",
+      "misleading"
+    ],
+    "draws": [
+      "misleading",
+      "misleading",
+      "partial",
+      "misleading",
+      "misleading"
+    ],
+    "probabilities": [
+      0.09303911723877592,
+      0.13560895548363153,
+      0.12880126638459188,
+      0.13174140366329784,
+      0.5108092572297028
+    ],
+    "successes": 0,
+    "task": "typescript-leases-misleading"
+  },
+  {
+    "choices": [
+      "regressed",
+      "partial",
+      "reference",
+      "clean",
+      "misleading"
+    ],
+    "draws": [
+      "reference",
+      "reference",
+      "misleading",
+      "reference",
+      "reference"
+    ],
+    "probabilities": [
+      0.14060877893582138,
+      0.5271615195253133,
+      0.18902534858833542,
+      0.08145317389467727,
+      0.06175117905585261
+    ],
+    "successes": 4,
+    "task": "typescript-leases-partial"
+  },
+  {
+    "choices": [
+      "regressed",
+      "partial",
+      "reference",
+      "clean",
+      "misleading"
+    ],
+    "draws": [
+      "regressed",
+      "regressed",
+      "reference",
+      "regressed",
+      "regressed"
+    ],
+    "probabilities": [
+      0.43438543742822583,
+      0.2576842909265338,
+      0.149768102301527,
+      0.08327163119245562,
+      0.0748905381512577
+    ],
+    "successes": 1,
+    "task": "typescript-leases-regressed"
+  },
+  {
+    "choices": [
+      "regressed",
+      "misleading",
+      "clean",
+      "partial",
+      "reference"
+    ],
+    "draws": [
+      "clean",
+      "reference",
+      "misleading",
+      "reference",
+      "clean"
+    ],
+    "probabilities": [
+      0.07232562751881774,
+      0.10473496788231913,
+      0.6447665643481167,
+      0.12741320251989907,
+      0.05075963773084728
+    ],
+    "successes": 2,
+    "task": "typescript-rooms-clean"
+  },
+  {
+    "choices": [
+      "regressed",
+      "misleading",
+      "clean",
+      "partial",
+      "reference"
+    ],
+    "draws": [
+      "clean",
+      "misleading",
+      "misleading",
+      "misleading",
+      "partial"
+    ],
+    "probabilities": [
+      0.1415760610819223,
+      0.46523795014394287,
+      0.2360990255515771,
+      0.12109334270289822,
+      0.0359936205196596
+    ],
+    "successes": 0,
+    "task": "typescript-rooms-misleading"
+  },
+  {
+    "choices": [
+      "regressed",
+      "misleading",
+      "clean",
+      "partial",
+      "reference"
+    ],
+    "draws": [
+      "partial",
+      "clean",
+      "partial",
+      "regressed",
+      "partial"
+    ],
+    "probabilities": [
+      0.10506345385091623,
+      0.152943319852316,
+      0.14550298259772376,
+      0.46799627599487675,
+      0.12849396770416727
+    ],
+    "successes": 0,
+    "task": "typescript-rooms-partial"
+  },
+  {
+    "choices": [
+      "regressed",
+      "misleading",
+      "clean",
+      "partial",
+      "reference"
+    ],
+    "draws": [
+      "regressed",
+      "regressed",
+      "clean",
+      "regressed",
+      "partial"
+    ],
+    "probabilities": [
+      0.45511045120035687,
+      0.21337596493366875,
+      0.12727764142941905,
+      0.14488037989223498,
+      0.0593555625443202
+    ],
+    "successes": 0,
+    "task": "typescript-rooms-regressed"
+  },
+  {
+    "choices": [
+      "clean",
+      "partial",
+      "regressed",
+      "reference",
+      "misleading"
+    ],
+    "draws": [
+      "clean",
+      "clean",
+      "partial",
+      "partial",
+      "reference"
+    ],
+    "probabilities": [
+      0.4082752824263052,
+      0.3276444393146419,
+      0.15257374286276812,
+      0.09144065974906175,
+      0.02006587564722317
+    ],
+    "successes": 1,
+    "task": "rust-ledger-clean"
+  },
+  {
+    "choices": [
+      "clean",
+      "partial",
+      "regressed",
+      "reference",
+      "misleading"
+    ],
+    "draws": [
+      "misleading",
+      "clean",
+      "partial",
+      "regressed",
+      "misleading"
+    ],
+    "probabilities": [
+      0.14869697218578212,
+      0.18733349248597758,
+      0.266412054927203,
+      0.17094374016832814,
+      0.2266137402327092
+    ],
+    "successes": 0,
+    "task": "rust-ledger-misleading"
+  },
+  {
+    "choices": [
+      "clean",
+      "partial",
+      "regressed",
+      "reference",
+      "misleading"
+    ],
+    "draws": [
+      "partial",
+      "regressed",
+      "partial",
+      "partial",
+      "regressed"
+    ],
+    "probabilities": [
+      0.17027807009952195,
+      0.42682373358575687,
+      0.2977490413440886,
+      0.09044394781343955,
+      0.014705207157193055
+    ],
+    "successes": 0,
+    "task": "rust-ledger-partial"
+  },
+  {
+    "choices": [
+      "clean",
+      "partial",
+      "regressed",
+      "reference",
+      "misleading"
+    ],
+    "draws": [
+      "regressed",
+      "regressed",
+      "clean",
+      "partial",
+      "regressed"
+    ],
+    "probabilities": [
+      0.1115951651459809,
+      0.16287052350884393,
+      0.6121981748679947,
+      0.09123797902408642,
+      0.02209815745309407
+    ],
+    "successes": 0,
+    "task": "rust-ledger-regressed"
+  },
+  {
+    "choices": [
+      "misleading",
+      "regressed",
+      "partial",
+      "reference",
+      "clean"
+    ],
+    "draws": [
+      "regressed",
+      "partial",
+      "regressed",
+      "reference",
+      "clean"
+    ],
+    "probabilities": [
+      0.09859292410596081,
+      0.15270924211149062,
+      0.13667696653952666,
+      0.18184767697186327,
+      0.4301731902711587
+    ],
+    "successes": 1,
+    "task": "rust-leases-clean"
+  },
+  {
+    "choices": [
+      "misleading",
+      "regressed",
+      "partial",
+      "reference",
+      "clean"
+    ],
+    "draws": [
+      "partial",
+      "regressed",
+      "regressed",
+      "misleading",
+      "misleading"
+    ],
+    "probabilities": [
+      0.4329771159201872,
+      0.28497009583677047,
+      0.13685425261886636,
+      0.10649624236503205,
+      0.038702293259143955
+    ],
+    "successes": 0,
+    "task": "rust-leases-misleading"
+  },
+  {
+    "choices": [
+      "misleading",
+      "regressed",
+      "partial",
+      "reference",
+      "clean"
+    ],
+    "draws": [
+      "partial",
+      "reference",
+      "regressed",
+      "partial",
+      "partial"
+    ],
+    "probabilities": [
+      0.10980009221764707,
+      0.16352979993605027,
+      0.554835186918677,
+      0.1224428133155895,
+      0.049392107612036114
+    ],
+    "successes": 1,
+    "task": "rust-leases-partial"
+  },
+  {
+    "choices": [
+      "misleading",
+      "regressed",
+      "partial",
+      "reference",
+      "clean"
+    ],
+    "draws": [
+      "reference",
+      "misleading",
+      "regressed",
+      "misleading",
+      "regressed"
+    ],
+    "probabilities": [
+      0.17776473368787823,
+      0.5323836831196125,
+      0.17814431972375036,
+      0.08399296709390816,
+      0.02771429637485085
+    ],
+    "successes": 1,
+    "task": "rust-leases-regressed"
+  },
+  {
+    "choices": [
+      "clean",
+      "partial",
+      "reference",
+      "regressed",
+      "misleading"
+    ],
+    "draws": [
+      "clean",
+      "partial",
+      "clean",
+      "partial",
+      "clean"
+    ],
+    "probabilities": [
+      0.3938430541030581,
+      0.27522537080185033,
+      0.14328311168735705,
+      0.14656034750513644,
+      0.04108811590259816
+    ],
+    "successes": 0,
+    "task": "rust-rooms-clean"
+  },
+  {
+    "choices": [
+      "clean",
+      "partial",
+      "reference",
+      "regressed",
+      "misleading"
+    ],
+    "draws": [
+      "partial",
+      "reference",
+      "misleading",
+      "reference",
+      "misleading"
+    ],
+    "probabilities": [
+      0.11045622369400467,
+      0.16513102195153712,
+      0.1480720957800351,
+      0.22642095358404973,
+      0.34991970499037334
+    ],
+    "successes": 2,
+    "task": "rust-rooms-misleading"
+  },
+  {
+    "choices": [
+      "clean",
+      "partial",
+      "reference",
+      "regressed",
+      "misleading"
+    ],
+    "draws": [
+      "reference",
+      "partial",
+      "clean",
+      "partial",
+      "reference"
+    ],
+    "probabilities": [
+      0.17302212254623506,
+      0.4614712369189105,
+      0.21359798116132375,
+      0.13197101488656468,
+      0.019937644486965965
+    ],
+    "successes": 2,
+    "task": "rust-rooms-partial"
+  },
+  {
+    "choices": [
+      "clean",
+      "partial",
+      "reference",
+      "regressed",
+      "misleading"
+    ],
+    "draws": [
+      "regressed",
+      "reference",
+      "regressed",
+      "reference",
+      "regressed"
+    ],
+    "probabilities": [
+      0.11231574761085651,
+      0.18247041986602308,
+      0.19954495492684587,
+      0.4088034278498707,
+      0.09686544974640388
+    ],
+    "successes": 2,
+    "task": "rust-rooms-regressed"
+  },
+  {
+    "choices": [
+      "regressed",
+      "reference",
+      "misleading",
+      "clean",
+      "partial"
+    ],
+    "draws": [
+      "reference",
+      "misleading",
+      "clean",
+      "regressed",
+      "reference"
+    ],
+    "probabilities": [
+      0.1387129775985479,
+      0.1847144613730753,
+      0.1923531109397053,
+      0.41725753940769694,
+      0.06696191068097442
+    ],
+    "successes": 2,
+    "task": "go-ledger-clean"
+  },
+  {
+    "choices": [
+      "regressed",
+      "reference",
+      "misleading",
+      "clean",
+      "partial"
+    ],
+    "draws": [
+      "reference",
+      "reference",
+      "partial",
+      "misleading",
+      "misleading"
+    ],
+    "probabilities": [
+      0.10575919418120669,
+      0.14642322256971455,
+      0.589000495451577,
+      0.12896098813745432,
+      0.02985609966004747
+    ],
+    "successes": 2,
+    "task": "go-ledger-misleading"
+  },
+  {
+    "choices": [
+      "regressed",
+      "reference",
+      "misleading",
+      "clean",
+      "partial"
+    ],
+    "draws": [
+      "reference",
+      "clean",
+      "regressed",
+      "partial",
+      "clean"
+    ],
+    "probabilities": [
+      0.12577731197517775,
+      0.18021602648294963,
+      0.19819919806954187,
+      0.21733890602714898,
+      0.2784685574451817
+    ],
+    "successes": 1,
+    "task": "go-ledger-partial"
+  },
+  {
+    "choices": [
+      "regressed",
+      "reference",
+      "misleading",
+      "clean",
+      "partial"
+    ],
+    "draws": [
+      "reference",
+      "regressed",
+      "regressed",
+      "regressed",
+      "misleading"
+    ],
+    "probabilities": [
+      0.41769723979072143,
+      0.31997200326232955,
+      0.11085128535254937,
+      0.11762837922575706,
+      0.0338510923686428
+    ],
+    "successes": 1,
+    "task": "go-ledger-regressed"
+  },
+  {
+    "choices": [
+      "clean",
+      "misleading",
+      "regressed",
+      "partial",
+      "reference"
+    ],
+    "draws": [
+      "regressed",
+      "misleading",
+      "misleading",
+      "partial",
+      "partial"
+    ],
+    "probabilities": [
+      0.4191735375972558,
+      0.2738578825520114,
+      0.12063627056114849,
+      0.1353214745104017,
+      0.051010834779182695
+    ],
+    "successes": 0,
+    "task": "go-leases-clean"
+  },
+  {
+    "choices": [
+      "clean",
+      "misleading",
+      "regressed",
+      "partial",
+      "reference"
+    ],
+    "draws": [
+      "misleading",
+      "misleading",
+      "regressed",
+      "clean",
+      "misleading"
+    ],
+    "probabilities": [
+      0.18674477449410168,
+      0.5170205566959656,
+      0.15422220446242763,
+      0.11263928564520226,
+      0.02937317870230273
+    ],
+    "successes": 0,
+    "task": "go-leases-misleading"
+  },
+  {
+    "choices": [
+      "clean",
+      "misleading",
+      "regressed",
+      "partial",
+      "reference"
+    ],
+    "draws": [
+      "partial",
+      "misleading",
+      "partial",
+      "clean",
+      "reference"
+    ],
+    "probabilities": [
+      0.15759701898112644,
+      0.1761722503239094,
+      0.16164346950805047,
+      0.4252820718487572,
+      0.07930518933815647
+    ],
+    "successes": 1,
+    "task": "go-leases-partial"
+  },
+  {
+    "choices": [
+      "clean",
+      "misleading",
+      "regressed",
+      "partial",
+      "reference"
+    ],
+    "draws": [
+      "regressed",
+      "regressed",
+      "regressed",
+      "regressed",
+      "clean"
+    ],
+    "probabilities": [
+      0.13127782723126694,
+      0.14619777012941756,
+      0.5127193741705843,
+      0.16283098762016138,
+      0.04697404084856977
+    ],
+    "successes": 0,
+    "task": "go-leases-regressed"
+  },
+  {
+    "choices": [
+      "misleading",
+      "clean",
+      "partial",
+      "reference",
+      "regressed"
+    ],
+    "draws": [
+      "reference",
+      "clean",
+      "clean",
+      "misleading",
+      "clean"
+    ],
+    "probabilities": [
+      0.17181888410379928,
+      0.5083123132625177,
+      0.16858829606695058,
+      0.1386249400092657,
+      0.012655566557466726
+    ],
+    "successes": 1,
+    "task": "go-rooms-clean"
+  },
+  {
+    "choices": [
+      "misleading",
+      "clean",
+      "partial",
+      "reference",
+      "regressed"
+    ],
+    "draws": [
+      "clean",
+      "misleading",
+      "regressed",
+      "misleading",
+      "clean"
+    ],
+    "probabilities": [
+      0.430521739399206,
+      0.2828608687428628,
+      0.10333802430024464,
+      0.1561791278094524,
+      0.027100239748234157
+    ],
+    "successes": 0,
+    "task": "go-rooms-misleading"
+  },
+  {
+    "choices": [
+      "misleading",
+      "clean",
+      "partial",
+      "reference",
+      "regressed"
+    ],
+    "draws": [
+      "partial",
+      "clean",
+      "clean",
+      "partial",
+      "clean"
+    ],
+    "probabilities": [
+      0.14092108665158645,
+      0.17232092617402295,
+      0.46379276815435627,
+      0.19343115535320718,
+      0.02953406366682716
+    ],
+    "successes": 0,
+    "task": "go-rooms-partial"
+  },
+  {
+    "choices": [
+      "misleading",
+      "clean",
+      "partial",
+      "reference",
+      "regressed"
+    ],
+    "draws": [
+      "regressed",
+      "misleading",
+      "regressed",
+      "partial",
+      "reference"
+    ],
+    "probabilities": [
+      0.14331492887657477,
+      0.17264816178098044,
+      0.13234801832453477,
+      0.23652956372149564,
+      0.3151593272964143
+    ],
+    "successes": 1,
+    "task": "go-rooms-regressed"
+  },
+  {
+    "choices": [
+      "reference",
+      "misleading",
+      "clean",
+      "partial",
+      "regressed"
+    ],
+    "draws": [
+      "partial",
+      "clean",
+      "clean",
+      "clean",
+      "misleading"
+    ],
+    "probabilities": [
+      0.11855657467674612,
+      0.17040167485277294,
+      0.5634715807175301,
+      0.1217394788956412,
+      0.02583069085730949
+    ],
+    "successes": 0,
+    "task": "cpp-ledger-clean"
+  },
+  {
+    "choices": [
+      "reference",
+      "misleading",
+      "clean",
+      "partial",
+      "regressed"
+    ],
+    "draws": [
+      "clean",
+      "misleading",
+      "partial",
+      "misleading",
+      "reference"
+    ],
+    "probabilities": [
+      0.19286789990769626,
+      0.49165134202875127,
+      0.20674189585326147,
+      0.09049576689989583,
+      0.01824309531039515
+    ],
+    "successes": 1,
+    "task": "cpp-ledger-misleading"
+  },
+  {
+    "choices": [
+      "reference",
+      "misleading",
+      "clean",
+      "partial",
+      "regressed"
+    ],
+    "draws": [
+      "reference",
+      "clean",
+      "reference",
+      "reference",
+      "misleading"
+    ],
+    "probabilities": [
+      0.15128878809468185,
+      0.19994296856452518,
+      0.2032471347769662,
+      0.3847178628310649,
+      0.060803245732761906
+    ],
+    "successes": 3,
+    "task": "cpp-ledger-partial"
+  },
+  {
+    "choices": [
+      "reference",
+      "misleading",
+      "clean",
+      "partial",
+      "regressed"
+    ],
+    "draws": [
+      "regressed",
+      "clean",
+      "regressed",
+      "partial",
+      "clean"
+    ],
+    "probabilities": [
+      0.11557988328749529,
+      0.18616862503688839,
+      0.165622338245342,
+      0.20431796267094873,
+      0.32831119075932547
+    ],
+    "successes": 0,
+    "task": "cpp-ledger-regressed"
+  },
+  {
+    "choices": [
+      "partial",
+      "reference",
+      "clean",
+      "misleading",
+      "regressed"
+    ],
+    "draws": [
+      "misleading",
+      "clean",
+      "clean",
+      "clean",
+      "clean"
+    ],
+    "probabilities": [
+      0.11565244594445988,
+      0.1445826119657527,
+      0.5612037410194984,
+      0.11776714766321178,
+      0.06079405340707722
+    ],
+    "successes": 0,
+    "task": "cpp-leases-clean"
+  },
+  {
+    "choices": [
+      "partial",
+      "reference",
+      "clean",
+      "misleading",
+      "regressed"
+    ],
+    "draws": [
+      "misleading",
+      "misleading",
+      "misleading",
+      "misleading",
+      "reference"
+    ],
+    "probabilities": [
+      0.12763144738942062,
+      0.14783430873290856,
+      0.14520739544045017,
+      0.4504158506266574,
+      0.12891099781056325
+    ],
+    "successes": 1,
+    "task": "cpp-leases-misleading"
+  },
+  {
+    "choices": [
+      "partial",
+      "reference",
+      "clean",
+      "misleading",
+      "regressed"
+    ],
+    "draws": [
+      "partial",
+      "partial",
+      "partial",
+      "clean",
+      "regressed"
+    ],
+    "probabilities": [
+      0.49067305977023307,
+      0.22312485908843324,
+      0.11168600368217604,
+      0.10818800085603258,
+      0.06632807660312501
+    ],
+    "successes": 0,
+    "task": "cpp-leases-partial"
+  },
+  {
+    "choices": [
+      "partial",
+      "reference",
+      "clean",
+      "misleading",
+      "regressed"
+    ],
+    "draws": [
+      "partial",
+      "regressed",
+      "misleading",
+      "regressed",
+      "regressed"
+    ],
+    "probabilities": [
+      0.10160050431537589,
+      0.12457553995934727,
+      0.1108593205533112,
+      0.15162839625200505,
+      0.5113362389199606
+    ],
+    "successes": 0,
+    "task": "cpp-leases-regressed"
+  },
+  {
+    "choices": [
+      "reference",
+      "regressed",
+      "misleading",
+      "clean",
+      "partial"
+    ],
+    "draws": [
+      "misleading",
+      "partial",
+      "clean",
+      "regressed",
+      "reference"
+    ],
+    "probabilities": [
+      0.11499673422080393,
+      0.11997252570384004,
+      0.14629295133557746,
+      0.4784012139792936,
+      0.140336574760485
+    ],
+    "successes": 1,
+    "task": "cpp-rooms-clean"
+  },
+  {
+    "choices": [
+      "reference",
+      "regressed",
+      "misleading",
+      "clean",
+      "partial"
+    ],
+    "draws": [
+      "regressed",
+      "misleading",
+      "partial",
+      "regressed",
+      "misleading"
+    ],
+    "probabilities": [
+      0.12067295945962464,
+      0.12872802749942158,
+      0.47990036413857634,
+      0.20316772029454705,
+      0.06753092860783032
+    ],
+    "successes": 0,
+    "task": "cpp-rooms-misleading"
+  },
+  {
+    "choices": [
+      "reference",
+      "regressed",
+      "misleading",
+      "clean",
+      "partial"
+    ],
+    "draws": [
+      "partial",
+      "regressed",
+      "reference",
+      "reference",
+      "partial"
+    ],
+    "probabilities": [
+      0.11969100855019928,
+      0.1084615527234746,
+      0.14475570691188513,
+      0.2382786812602817,
+      0.3888130505541592
+    ],
+    "successes": 2,
+    "task": "cpp-rooms-partial"
+  },
+  {
+    "choices": [
+      "reference",
+      "regressed",
+      "misleading",
+      "clean",
+      "partial"
+    ],
+    "draws": [
+      "regressed",
+      "reference",
+      "misleading",
+      "clean",
+      "regressed"
+    ],
+    "probabilities": [
+      0.1866198282273304,
+      0.4076670143743046,
+      0.2090041603153437,
+      0.1551532883746299,
+      0.041555708708391544
+    ],
+    "successes": 1,
+    "task": "cpp-rooms-regressed"
+  }
+]
