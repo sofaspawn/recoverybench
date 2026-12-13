@@ -18,7 +18,7 @@ Use a Linux machine with Python 3.11+, Cargo, Git and rootless Podman with cgrou
 ./bench audit
 ```
 
-The audit compiles or executes all 75 programs. It requires each faulty start to run normally and fail a directed behavioral probe, and every reference to pass. Run `./bench test` for integration and statistical tests. Inspect one program with the following commands.
+The audit compiles or executes all 75 programs. It requires each faulty start to run normally and fail a directed behavioral probe, and every reference to pass. Run `./bench test` for integration and statistical tests. Run `./bench verify` for tests, audit, public overlap screening and recorded pilot verification together. Inspect one program with the following commands.
 
 ```sh
 ./bench list
