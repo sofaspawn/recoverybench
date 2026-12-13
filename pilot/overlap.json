@@ -1,0 +1,22 @@
+{
+  "exact_start_duplicates": [],
+  "threshold": 0.65,
+  "HumanEval.jsonl.gz": {
+    "records": 164,
+    "sha256": "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+    "flags": [],
+    "max_jaccard": {
+      "prompt": 0,
+      "code": 0
+    }
+  },
+  "mbpp.jsonl": {
+    "records": 974,
+    "sha256": "ccf64ceae9c5403bf50a044cb6d505bfd2a2963ee58338ba268fd65beab92a9f",
+    "flags": [],
+    "max_jaccard": {
+      "prompt": 0,
+      "code": 0
+    }
+  }
+}
