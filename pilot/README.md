@@ -29,3 +29,24 @@ study needs its own calibration.
 
 The pilot used CPU inference, Python 3.14, llama-cpp-python 0.3.16 and NumPy
 2.5.5. Hashes and download revisions are recorded in checksums and models.txt.
+
+## Observations
+
+| Model | Correct draws / 300 | Starts solved / 60 | Chose current / 300 |
+|---|---:|---:|---:|
+| Qwen2.5-Coder 0.5B | 53 | 34 | 131 |
+| Qwen2.5 0.5B | 23 | 10 | 185 |
+| SmolLM2 135M | 50 | 15 | 84 |
+| SmolLM2 360M | 7 | 5 | 245 |
+
+Across models, 645 of 1,200 samples repeated the option labeled current.
+The correct option was selected 133 times. Every observed pass@1 was below
+the uniform five-way expectation. A mechanism such as recency bias could
+produce this pattern because the current letter also appears last in the
+prompt. A follow-up should vary label placement and include a neutral prompt
+before interpreting the result as anchoring. These data cannot rank frontier
+coding agents.
+
+The choice pilot produced 57 hard and three medium starts under the predefined
+bins. No start met the easy threshold. This concentration limits discrimination.
+The raw probabilities are available for analysis without sampling noise.
