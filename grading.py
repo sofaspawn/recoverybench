@@ -60,7 +60,7 @@ def grade(task, code, visible=False):
         failed.append("extra_output")
     if p.returncode:
         failed.append("execution")
-    return dict(
+    result = dict(
         passed=not failed,
         failed=failed,
         exit=p.returncode,
@@ -68,6 +68,10 @@ def grade(task, code, visible=False):
         visible=not p.returncode
         and not any(x.startswith("example") or x == "extra_output" for x in failed),
     )
+
+    if visible:
+        result["actual"] = [line[:500] for line in lines[: len(tests)]]
+    return result
 
 
 def audit(task):

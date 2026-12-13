@@ -7,7 +7,7 @@ from unittest.mock import patch
 from analysis import pass_at, report, summarize
 from experiment import parse, replay, run
 from grading import grade
-from human import assign
+from human import assign, collect
 from overlap import scan
 from suite import LANG, packet, tasks, source, oracle
 
@@ -74,6 +74,19 @@ class SuiteTest(unittest.TestCase):
         self.assertEqual(summary["paired_delta"]["partial"]["delta"], -1)
         self.assertEqual(summary["false_completion"], 0.5)
 
+    def test_human_collection(self):
+        dest = self.folder / "p0"
+        assign(dest, "python", 0)
+        for folder in (dest / "packet").iterdir():
+            (folder / "submission.json").write_text(
+                '{"seconds":360,"complete":false,"confidence":0.1}'
+            )
+        collect(dest)
+        summary = summarize(json.loads((dest / "human.json").read_text()))
+        self.assertEqual(summary["median_seconds"], 360)
+        self.assertEqual(summary["pass@1"], 0)
+        self.assertAlmostEqual(summary["brier"], 0.01)
+
     def test_reserved_exit(self):
         result = grade(tasks()[0], "raise SystemExit(125)")
         self.assertIn("execution", result["failed"])
@@ -83,7 +96,14 @@ class SuiteTest(unittest.TestCase):
 
         def response(code):
             text = json.dumps(dict(source=code, complete=True, confidence=0.9))
-            return {"choices": [{"message": {"content": text}}]}
+            return {
+                "choices": [{"message": {"content": text}}],
+                "usage": {
+                    "total_tokens": 30,
+                    "prompt_tokens": 20,
+                    "completion_tokens": 10,
+                },
+            }
 
         args = (self.folder, ["fixture"], 1, [task], "http://localhost/unused")
         # Simulate a provider outage between responses.
@@ -104,6 +124,10 @@ class SuiteTest(unittest.TestCase):
                 "content"
             ]
             self.assertNotIn("trace", feedback)
+            self.assertIn('"actual"', feedback)
             self.assertIn('"passed": true', feedback)
         self.assertTrue(replay(self.folder / "0" / task / "0")["passed"])
-        self.assertEqual(report(self.folder)["fixture"]["pass@1"], 1)
+        metrics = report(self.folder, {"fixture": {"input": 1, "output": 2}})["fixture"]
+        self.assertEqual(metrics["pass@1"], 1)
+        self.assertEqual(metrics["total_tokens"], 60)
+        self.assertAlmostEqual(metrics["usd_per_success"], 0.00008)
