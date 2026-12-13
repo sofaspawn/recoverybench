@@ -1,0 +1,16 @@
+        if (op === 2) {
+            balance += arg;
+@CMPR|        } else if ((state.get(key) ?? 0) === 0) {
+@G|        } else if (balance >= arg) {
+@CG|            state.set(key, arg);
+@CMPR|            if (balance >= arg) {
+@CMPR|                balance -= arg;
+@MPR|                state.set(key, arg);
+@P|            } else if (balance === 0) {
+@P|                state.set(key, arg);
+@M|            } else if (balance > 0) {
+@M|                state.set(key, arg);
+@CMPR|            }
+@G|            balance -= arg;
+        }
+        value = balance;

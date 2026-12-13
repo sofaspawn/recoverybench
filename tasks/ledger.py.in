@@ -1,0 +1,14 @@
+        if op == 2:
+            balance += arg
+@CMPR|        elif state.get(key, 0) == 0:
+@G|        elif balance >= arg:
+@CG|            state[key] = arg
+@CMPR|            if balance >= arg:
+@CMPR|                balance -= arg
+@MPR|                state[key] = arg
+@P|            elif balance == 0:
+@P|                state[key] = arg
+@M|            elif balance > 0:
+@M|                state[key] = arg
+@G|            balance -= arg
+        value = balance
