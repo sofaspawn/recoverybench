@@ -50,6 +50,8 @@ def source(task, reference=False):
             if code not in mask:
                 continue
         lines.append(line)
+    if scenario != "ledger":
+        driver = "".join(line for line in driver.splitlines(True) if "balance" not in line)
     return driver.replace("BODY", "\n".join(lines))
 
 
