@@ -54,3 +54,5 @@ Optionally add `--prices prices.json` to report. The file maps model IDs to inpu
 Read [the study protocol](protocol.md) first. Generate three blinded tasks for one participant with `./bench assign runs/humans/python-0 python 0`. Keep private.json with the evaluator. Return each edited source and a submission.json such as `{"seconds":420,"complete":true,"confidence":0.75}` inside its numbered packet. Run `./bench collect runs/humans/python-0` and `./bench humans runs/humans`. No human participants have been measured.
 
 Run `./bench public-scan` to repeat the [recorded overlap check](pilot/overlap.json) or `./bench scan DIRECTORY` for additional source files. The public scan compares seven-token sets for each issue and program against HumanEval and MBPP using Jaccard similarity at 0.65. Different variants intentionally share code. The scan cannot detect semantic paraphrases or establish training-data exclusion. All grader fixtures are in this repository. For a prospective holdout, author new unseen scenarios and freeze them separately before distributing this suite.
+
+See the [commit guide](COMMITS.md) for a change-by-change explanation.
