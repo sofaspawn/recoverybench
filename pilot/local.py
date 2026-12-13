@@ -16,7 +16,13 @@ def prompt(task):
     lang, scenario, state = task.split("-")
     choices = list(STATES)
     # Keep option order fixed across conditions of each paired problem.
-    random.Random(f"rb-v1/{lang}/{scenario}").shuffle(choices)
+    # Each variant occurs once at each position per scenario across languages.
+    rng = random.Random(f"rb-v1/{scenario}")
+    rng.shuffle(choices)
+    shifts = list(range(len(choices)))
+    rng.shuffle(shifts)
+    shift = shifts[list(LANG).index(lang)]
+    choices = choices[shift:] + choices[:shift]
     before, after = (ROOT / "tasks" / f"driver.{LANG[lang]}").read_text().split("BODY")
     parts = [
         f"Language: {lang}. {ISSUES[scenario]}",
