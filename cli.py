@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+from charts import chart, pilot_report
 from analysis import report, summarize
 from experiment import replay, run
 from grading import grade, audit
@@ -16,6 +17,7 @@ from suite import tasks, packet, source, LANG
 def main():
     parser = argparse.ArgumentParser(description="RecoveryBench")
     sub = parser.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("pilot-report")
     for label in ("list", "test", "audit", "pilot"):
         sub.add_parser(label)
     for label in ("export", "grade", "reference"):
@@ -29,6 +31,8 @@ def main():
     for label in ("report", "replay", "assign", "collect", "run", "humans"):
         p = sub.add_parser(label)
         p.add_argument("folder", type=Path)
+        if label == "report":
+            p.add_argument("--html", action="store_true")
         if label == "assign":
             p.add_argument("language", choices=LANG)
             p.add_argument("participant", type=int)
@@ -40,6 +44,9 @@ def main():
                 "--tasks", nargs="+", choices=tasks(), metavar="TASK", default=tasks()
             )
     a = parser.parse_args()
+    if a.cmd == "pilot-report":
+        print(json.dumps(pilot_report(), indent=2))
+        return
     if a.cmd == "list":
         print(*tasks(), sep="\n")
     elif a.cmd == "test":
@@ -88,7 +95,7 @@ def main():
             if a.cmd == "scan"
             else (report if a.cmd == "report" else replay)(a.folder)
         )
-        print(json.dumps(data, indent=2))
+        print(chart(data) if getattr(a, "html", False) else json.dumps(data, indent=2))
 
 
 if __name__ == "__main__":
