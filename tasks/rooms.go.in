@@ -13,7 +13,8 @@
 @CG|                if occupied {
 @MPR|                if old != arg && occupied {
 @M|                    delete(state, key)
-                    value = 0
+@CPGR|                    value = 0
+@M|                    value = 1
                 } else {
                     state[key] = arg
                     value = 1

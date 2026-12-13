@@ -9,7 +9,8 @@
 @CG|            if (Array.from(state.values()).includes(arg)) {
 @MPR|            if (old !== arg && Array.from(state.values()).includes(arg)) {
 @M|                state.delete(key);
-                value = 0;
+@CPGR|                value = 0;
+@M|                value = 1;
             } else {
                 state.set(key, arg);
                 value = 1;

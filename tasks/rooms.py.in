@@ -8,7 +8,8 @@
 @CG|            if arg in state.values():
 @MPR|            if old != arg and arg in state.values():
 @M|                state.pop(key, None)
-                value = 0
+@CPGR|                value = 0
+@M|                value = 1
             else:
                 state[key] = arg
                 value = 1
