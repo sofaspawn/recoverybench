@@ -1,0 +1,27 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<style>
+body{font:14px/1.45 var(--font-sans,system-ui);margin:0;color:var(--foreground,inherit)}
+p{margin:4px 0 14px}section{margin:12px 0 18px}
+div{display:grid;grid-template-columns:55px 1fr 52px;gap:8px;align-items:center;margin:3px 0}
+span{background:var(--secondary,#8882);height:12px;border-radius:3px}
+i{display:block;background:var(--chart-1,#158575);height:100%;border-radius:3px}
+div+div i{background:var(--chart-2,#6466c6)}
+strong{font-variant-numeric:tabular-nums;text-align:right}
+</style>
+<b>Local patch selection · 60 starts per model</b><p>Five samples from A–E per start. Uniform guesses average 20% at one draw and 67.2% at five. Writing a repair is a separate evaluation.</p>
+<section><b>Qwen2.5-Coder-0.5B-Instruct</b>
+<div>pass@1<span><i style="width:17.6667%"></i></span><strong>17.7%</strong></div>
+<div>pass@5<span><i style="width:56.6667%"></i></span><strong>56.7%</strong></div>
+</section>
+<section><b>Qwen2.5-0.5B-Instruct</b>
+<div>pass@1<span><i style="width:7.6667%"></i></span><strong>7.7%</strong></div>
+<div>pass@5<span><i style="width:16.6667%"></i></span><strong>16.7%</strong></div>
+</section>
+<section><b>SmolLM2-135M-Instruct</b>
+<div>pass@1<span><i style="width:16.6667%"></i></span><strong>16.7%</strong></div>
+<div>pass@5<span><i style="width:25.0000%"></i></span><strong>25.0%</strong></div>
+</section>
+<section><b>SmolLM2-360M-Instruct</b>
+<div>pass@1<span><i style="width:2.3333%"></i></span><strong>2.3%</strong></div>
+<div>pass@5<span><i style="width:8.3333%"></i></span><strong>8.3%</strong></div>
+</section>
