@@ -1,0 +1,20 @@
+        const previous = (state.get(key) ?? 0);
+        if (op === 1) {
+@CMR|            state.set(key, arg);
+@P|            if (previous > 0) {
+@P|                arg += 1;
+@P|                state.set(key, arg);
+@P|            } else {
+@P|                state.set(key, arg);
+@P|            }
+@G|            if (arg > previous) {
+@G|                state.set(key, arg);
+@G|            }
+            value = 1;
+@C|        } else if (previous > 0) {
+@M|        } else if (previous >= arg) {
+@PGR|        } else if (previous > arg) {
+            value = 1;
+        } else {
+            value = 0;
+        }

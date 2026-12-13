@@ -1,0 +1,20 @@
+            let previous = *state.get(&key).unwrap_or(&0);
+            if op == 1 {
+@CMR|                state.insert(key, arg);
+@P|                if previous > 0 {
+@P|                    let arg = arg + 1;
+@P|                    state.insert(key, arg);
+@P|                } else {
+@P|                    state.insert(key, arg);
+@P|                }
+@G|                if arg > previous {
+@G|                    state.insert(key, arg);
+@G|                }
+                value = 1;
+@C|            } else if previous > 0 {
+@M|            } else if previous >= arg {
+@PGR|            } else if previous > arg {
+                value = 1;
+            } else {
+                value = 0;
+            }

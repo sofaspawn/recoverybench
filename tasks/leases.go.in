@@ -1,0 +1,20 @@
+            previous := state[key]
+            if op == 1 {
+@CMR|                state[key] = arg
+@P|                if previous > 0 {
+@P|                    arg++
+@P|                    state[key] = arg
+@P|                } else {
+@P|                    state[key] = arg
+@P|                }
+@G|                if arg > previous {
+@G|                    state[key] = arg
+@G|                }
+                value = 1
+@C|            } else if previous > 0 {
+@M|            } else if previous >= arg {
+@PGR|            } else if previous > arg {
+                value = 1
+            } else {
+                value = 0
+            }
