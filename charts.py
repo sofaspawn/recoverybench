@@ -1,10 +1,12 @@
 from html import escape
 import json
+import math
+import random
 from pathlib import Path
 from statistics import mean
 
 from analysis import pass_at
-from suite import ROOT, tasks
+from suite import ROOT, STATES, tasks
 
 STYLE = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <style>
@@ -48,12 +50,36 @@ def pilot_report():
         rows = json.loads(path.read_text())
         if [row["task"] for row in rows] != tasks():
             raise ValueError(f"Incomplete pilot file {path}")
+        for row in rows:
+            variants, probs = row["choices"], row["probabilities"]
+            if (
+                sorted(variants) != sorted(STATES)
+                or len(probs) != 5
+                or not math.isclose(sum(probs), 1)
+                or min(probs) < 0
+            ):
+                raise ValueError("Invalid option distribution")
+            draws = random.Random(path.stem + ".gguf" + row["task"]).choices(
+                variants, weights=probs, k=5
+            )
+            if row["draws"] != draws or row["successes"] != draws.count("reference"):
+                raise ValueError(f"Invalid samples for {row['task']}")
         scores = {
             f"pass@{k}": mean(pass_at(5, r["successes"], k) for r in rows)
             for k in (1, 5)
         }
         scores["current_choice_rate"] = mean(
             r["draws"].count(r["task"].split("-")[-1]) / 5 for r in rows
+        )
+        scores["condition"] = {
+            state: mean(
+                r["successes"] / 5 for r in rows if r["task"].endswith("-" + state)
+            )
+            for state in STATES
+            if state != "reference"
+        }
+        scores["expected_pass@1"] = mean(
+            r["probabilities"][r["choices"].index("reference")] for r in rows
         )
         results[url.split("/")[1].removesuffix("-GGUF")] = scores
     return results
