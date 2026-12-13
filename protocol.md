@@ -33,3 +33,29 @@ Before the main study, freeze a separate pilot and classify starts by observed
 pilot pass rate (easy >=80%, hard <40%, medium otherwise). Show sample counts.
 Below five observations label the start uncalibrated. Compare human time and
 accuracy to these provisional bins. Avoid selecting tasks based on main results.
+
+## Analysis plan
+
+For n samples with c successes use `1 - choose(n-c,k) / choose(n,k)`, averaged
+equally across starts. Suppress pass@5 if any start has fewer than five samples.
+With five samples pass@5 is the fraction of starts solved at least once.
+Human pass@1 is macro-averaged over observed starts. Report human sample sizes
+and coverage before interpreting results. Human repeats come from different
+people, so higher-k human figures describe groups.
+
+* Paired differences subtract clean accuracy from each variant's accuracy.
+  The descriptive 95% interval uses 2,000 seeded bootstrap resamples of matched
+  language/scenario differences. Shared scenarios limit generalization. Do not
+  treat ports as independent evidence of a population effect.
+* False completion is the fraction of affirmative completion claims that fail.
+  Hidden failure is conditional on a visible pass. Brier loss uses only valid
+  confidence reports. Empty denominators produce null.
+* A regression is a newly failing session among submissions that executed
+  successfully. A session that already failed cannot reveal another regression
+  under this metric. Compilation, execution and format failures are separate.
+  Named probe counts can overlap.
+* All-language success requires the same scenario, condition and attempt index
+  to pass in every port. Include only complete five-language groups.
+* Difficulty bins in a main report are descriptive. Use a disjoint pilot to
+  freeze labels for prospective comparisons. The restricted-choice pilot cannot
+  calibrate the difficulty of writing repairs.
