@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+case "${1:-}" in
+    audit|run|grade|replay|collect|test) cargo build --quiet --locked ;;
+    pilot) exec ./pilot/run.sh ;;
+esac
+exec python3 cli.py "$@"
