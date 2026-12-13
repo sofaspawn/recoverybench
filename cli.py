@@ -33,6 +33,7 @@ def main():
         p.add_argument("folder", type=Path)
         if label == "report":
             p.add_argument("--html", action="store_true")
+            p.add_argument("--prices", type=Path)
         if label == "assign":
             p.add_argument("language", choices=LANG)
             p.add_argument("participant", type=int)
@@ -93,7 +94,11 @@ def main():
         data = (
             scan(a.corpus)
             if a.cmd == "scan"
-            else (report if a.cmd == "report" else replay)(a.folder)
+            else report(
+                a.folder, json.loads(a.prices.read_text()) if a.prices else None
+            )
+            if a.cmd == "report"
+            else replay(a.folder)
         )
         print(chart(data) if getattr(a, "html", False) else json.dumps(data, indent=2))
 

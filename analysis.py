@@ -94,12 +94,31 @@ def summarize(rows):
         )
         for t, p in rates.items()
     }
+    calibrated = [r for r in rows if r.get("confidence") is not None]
+    metrics["confidence_n"] = len(calibrated)
+    metrics["brier"] = (
+        mean((r["confidence"] - r["result"]["passed"]) ** 2 for r in calibrated)
+        if calibrated
+        else None
+    )
+    # Match attempt indices before asking whether all five ports passed.
+    ports = by(rows, lambda r: (r["task"].split("-", 1)[1], r.get("attempt")))
+    complete_groups = [
+        g
+        for g in ports.values()
+        if len(g) == 5 and len({r["task"].split("-")[0] for r in g}) == 5
+    ]
+    if "attempt" in rows[0]:
+        metrics["five_language_groups"] = len(complete_groups)
+        metrics["all_languages_pass"] = ratio(
+            complete_groups, lambda g: all(r["result"]["passed"] for r in g)
+        )
     if "seconds" in rows[0]:
         metrics["median_seconds"] = median(r["seconds"] for r in rows)
     return metrics
 
 
-def report(folder):
+def report(folder, prices=None):
     manifest = json.loads((folder / "manifest.json").read_text())
     result = {}
     for i, model in enumerate(manifest["models"]):
@@ -123,4 +142,23 @@ def report(folder):
         result[model] = summarize(rows)
         if all(u and "total_tokens" in u for u in usage):
             result[model]["total_tokens"] = sum(u["total_tokens"] for u in usage)
+        if (
+            prices
+            and model in prices
+            and all(
+                u and "prompt_tokens" in u and "completion_tokens" in u for u in usage
+            )
+        ):
+            rates = prices[model]
+            cost = (
+                sum(
+                    u["prompt_tokens"] * rates["input"]
+                    + u["completion_tokens"] * rates["output"]
+                    for u in usage
+                )
+                / 1_000_000
+            )
+            wins = sum(row["result"]["passed"] for row in rows)
+            result[model]["estimated_usd"] = cost
+            result[model]["usd_per_success"] = cost / wins if wins else None
     return result
