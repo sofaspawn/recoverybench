@@ -125,3 +125,27 @@ document.querySelectorAll("[data-sort]").forEach(btn => {
     ranking();
   };
 });
+
+function route() {
+  const id = ["tasks","method"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "results";
+  document.querySelectorAll(".page").forEach(p => p.hidden = p.id!==id);
+  document.querySelectorAll("nav a:not(.brand)").forEach(a => {
+    if (a.hash==="#"+id) a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  });
+  window.scrollTo(0,0);
+}
+$("copy").onclick = async () => {
+  const status = $("copy").querySelector("em");
+  try {
+    await navigator.clipboard.writeText("./bench verify");
+    status.textContent = "Copied!";
+  } catch {
+    window.prompt("Copy the verification command", "./bench verify");
+  }
+  setTimeout(()=>status.textContent="Copy",1700);
+};
+window.addEventListener("hashchange",route);
+catalog();
+ranking();
+route();
