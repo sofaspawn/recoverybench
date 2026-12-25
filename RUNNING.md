@@ -1,5 +1,25 @@
 # Running RecoveryBench
 
+## Use your ChatGPT account
+
+Run `codex login status` and confirm it says ChatGPT. Use `codex login` if
+needed. The subscription route uses [Codex CLI](https://developers.openai.com/codex/noninteractive/).
+It consumes [plan usage](https://developers.openai.com/codex/pricing/). Check
+your remaining allowance with `/status` and review extra credit settings first.
+
+```sh
+./bench codex runs/demo
+./bench report runs/demo
+```
+
+The demo sends both feed handoffs, one trial each, for four CLI calls. Repeat
+the same command to resume. Use a separate folder for `--scope pairs` (60 calls)
+or `--scope all` (120 calls). Multiply by `--attempts` for repeated trials.
+For a study, pass `--model` with a model available to your account. Otherwise
+the CLI selects its default. Do not pool CLI and API scores. The CLI supplies
+its own instructions and generation settings, with an ephemeral process per
+turn and visible conversation history carried into the second prompt.
+
 ## Verify a checkout
 
 Run `./bench verify` from the repository root. Use Linux with Python 3.11+,
