@@ -27,3 +27,19 @@ model quality from multiple-choice answers or generated grader controls.
 The v1 snapshot is Git commit 74ceacf. Its three scenarios were translated five
 times. Its recorded pilot offered the correct answer among five choices and
 last mentioned the faulty option. Those observations do not enter v2.
+
+## What the controls guarantee
+
+| Packet | Public incident | Related private edge | Private behavior to preserve |
+|---|---|---|---|
+| original | fails | either | passes |
+| partial | passes | fails | passes |
+| misled | passes | fails | passes |
+| regressed | passes | passes | fails |
+| reference | passes | passes | passes |
+
+All five must run and pass an ordinary smoke example. Each faulty module must
+also fail at least one separately generated input. The reference must pass
+every input. The word partial only describes the incident. A patch can fix that
+incident and still fail more sessions than the original. See [observed control
+counts](evidence/controls.jsonl).
