@@ -1,21 +1,32 @@
 """Materialize only the public contract, editable module, driver and examples."""
+
 from pathlib import Path
 from cases import python, rust, cpp, go, typescript
 
 ROOT = Path(__file__).resolve().parent
 LANG = dict(python="py", typescript="ts", rust="rs", go="go", cpp="cpp")
-CATALOG = {m.__name__.split(".")[-1]:m.ISSUES for m in (python,rust,cpp,go,typescript)}
+CATALOG = {
+    m.__name__.split(".")[-1]: m.ISSUES for m in (python, rust, cpp, go, typescript)
+}
 STATES = dict(original="O", partial="P", misled="P", regressed="G")
-ISSUES = {name:issue.contract for issues in CATALOG.values() for name,issue in issues.items()}
+ISSUES = {
+    name: issue.contract
+    for issues in CATALOG.values()
+    for name, issue in issues.items()
+}
 
 
 def tasks():
-    return [f"{lang}-{name}-{state}" for lang,issues in CATALOG.items()
-            for name in issues for state in STATES]
+    return [
+        f"{lang}-{name}-{state}"
+        for lang, issues in CATALOG.items()
+        for name in issues
+        for state in STATES
+    ]
 
 
 def issue(task):
-    lang,name,state = task.split("-")
+    lang, name, state = task.split("-")
     if state not in STATES:
         raise ValueError(task)
     return CATALOG[lang][name]
@@ -35,10 +46,10 @@ def source(task, reference=False):
     return "\n".join(lines) + "\n"
 
 
-def executable(task,code):
-    lang=task.split("-")[0]
-    driver=(ROOT/"cases"/f"driver.{LANG[lang]}.in").read_text()
-    return driver.replace("MODULE",code)
+def executable(task, code):
+    lang = task.split("-")[0]
+    driver = (ROOT / "cases" / f"driver.{LANG[lang]}.in").read_text()
+    return driver.replace("MODULE", code)
 
 
 def packet(task):
