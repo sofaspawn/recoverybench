@@ -1,0 +1,25 @@
+import "strings"
+
+func solve(line string) string {
+    rooted := strings.HasPrefix(line, "/")
+    var parts []string
+    for _, part := range strings.Split(line, "/") {
+        switch part {
+        case "", ".":
+            continue
+        case "..":
+@OP|            if len(parts) > 0 {
+@GR|            if len(parts) > 0 && parts[len(parts)-1] != ".." {
+                parts = parts[:len(parts)-1]
+@PR|            } else if !rooted {
+@G|            } else {
+@PGR|                parts = append(parts, part)
+            }
+        default:
+            parts = append(parts, part)
+        }
+    }
+    if rooted { return "/" + strings.Join(parts, "/") }
+    if len(parts) == 0 { return "." }
+    return strings.Join(parts, "/")
+}

@@ -1,0 +1,35 @@
+import "strings"
+
+func cancel(queue []string, tag string) []string {
+@OP|    for i, job := range queue {
+@OP|        if job == tag {
+@OP|            end := i + 1
+@P|            for end < len(queue) && queue[end] == tag {
+@P|                end++
+@P|            }
+@OP|            return append(queue[:i], queue[end:]...)
+@OP|        }
+@OP|    }
+@OP|    return queue
+@GR|    kept := queue[:0]
+@GR|    for _, job := range queue {
+@G|        if !strings.HasPrefix(job, tag) {
+@R|        if job != tag {
+@GR|            kept = append(kept, job)
+@GR|        }
+@GR|    }
+@GR|    return kept
+}
+
+func solve(line string) string {
+    var queue []string
+    for _, event := range strings.Fields(line) {
+        if event[0] == '+' {
+            queue = append(queue, event[1:])
+        } else {
+            queue = cancel(queue, event[1:])
+        }
+    }
+    if len(queue) == 0 { return "-" }
+    return strings.Join(queue, ",")
+}

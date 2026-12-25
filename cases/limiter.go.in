@@ -1,0 +1,25 @@
+import (
+    "strconv"
+    "strings"
+)
+
+func solve(line string) string {
+    var recent []int
+    var result strings.Builder
+    for _, raw := range strings.Fields(line) {
+        now, _ := strconv.Atoi(raw)
+@O|        if len(recent) > 0 && now - recent[0] > 60 {
+@P|        for len(recent) > 0 && now - recent[0] > 5 {
+@G|        for len(recent) > 0 && now - recent[0] >= 4 {
+@R|        for len(recent) > 0 && now - recent[0] >= 5 {
+            recent = recent[1:]
+        }
+        if len(recent) >= 2 {
+            result.WriteByte('N')
+            continue
+        }
+        recent = append(recent, now)
+        result.WriteByte('Y')
+    }
+    return result.String()
+}
