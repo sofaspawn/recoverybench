@@ -98,10 +98,23 @@ function catalog() {
     .map(x => `<details><summary><span>${languages[x.lang]}</span> ${html(x.name)}
       ${x.original?'<small class="tag">Pilot</small>':""}</summary>
       <p>${html(x.contract)}</p><pre>${html(x.examples.trim())}</pre>
-      <p>Misleading handoff · ${html(x.note)}</p>
-      <pre>./bench export ${x.id}-partial build/${x.id}</pre>
+      <select aria-label="Starting condition for ${html(x.name)}" data-start="${x.id}">
+        <option value="original">Original bug</option><option value="partial" selected>Incomplete fix · Neutral</option>
+        <option value="misled">Incomplete fix · Misleading</option><option value="regressed">Regressed fix</option>
+      </select>
+      <div class="source"></div>
       ${x.original?`<a href="#results" data-filter="${x.id}">View pilot results →</a>`:""}
     </details>`).join("");
+  document.querySelectorAll("[data-start]").forEach(menu => {
+    const item = study.issues.find(x => x.id===menu.dataset.start);
+    menu.onchange = () => {
+      const misled = menu.value==="misled";
+      const module = item.starts[misled?"partial":menu.value];
+      menu.nextElementSibling.innerHTML = `<p>Handoff · ${html(misled?item.note:study.neutral)}</p>
+        <pre>${html(module)}</pre><pre>./bench export ${item.id}-${menu.value} build/${item.id}-${menu.value}</pre>`;
+    };
+    menu.onchange();
+  });
   document.querySelectorAll("[data-filter]").forEach(link => {
     link.onclick = () => {
       $("issue").value = link.dataset.filter;
