@@ -4,18 +4,18 @@ import json
 import random
 
 from experiment import score, version, write
-from suite import ISSUES, LANG, packet
+from suite import CATALOG, LANG, STATES, packet
 
 
 def assign(folder, language, participant, seed=42):
     if participant < 0:
         raise ValueError("Use a nonnegative participant number within language")
-    states = ["clean", "misleading", "partial", "regressed"]
+    states = list(STATES)
     rng = random.Random(seed)
     rng.shuffle(states)
     assigned = [
         f"{language}-{name}-{states[(participant + i) % 4]}"
-        for i, name in enumerate(ISSUES)
+        for i, name in enumerate(CATALOG[language])
     ]
     random.Random(seed + participant).shuffle(assigned)
     folder.mkdir(parents=True, exist_ok=False)
@@ -51,7 +51,7 @@ def collect(folder):
             or not 0 <= timing["confidence"] <= 1
         ):
             raise ValueError(f"Invalid submission metadata for packet {i}")
-        code = (work / ("main." + LANG[meta["language"]])).read_text()
+        code = (work / ("module." + LANG[meta["language"]])).read_text()
         rows.append(
             dict(
                 task=task,
