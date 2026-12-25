@@ -4,7 +4,13 @@ cd "$(dirname "$0")"
 case "${1:-}" in
     audit|run|grade|replay|collect|test|pilot|pilot-replay) cargo build --quiet --locked ;;
     public-scan) exec python3 public_scan.py ;;
-    verify) ./bench test; ./bench audit; ./bench public-scan; exec ./bench pilot-report ;;
+    verify)
+        ./bench test
+        ./bench audit
+        ./bench public-scan
+        ./bench pilot-replay
+        exec ./bench pilot-report
+        ;;
     pilot-replay) exec python3 -m pilot.archive ;;
     pilot) exec ./pilot/run.sh ;;
 esac
