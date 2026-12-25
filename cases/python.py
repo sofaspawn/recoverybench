@@ -13,6 +13,8 @@ def pages():
 
 
 def savepoints():
+    yield "begin +2 ? begin +3 begin +4 ? commit ? abort ? commit ?", "2,9,9,2,2"
+    yield "+5 begin +2 abort begin +4 commit ? begin +1 abort ?", "9,9"
     for a,b,c in product(range(1,5),repeat=3):
         for inner,outer in product(["commit","abort"],repeat=2):
             cmd=f"+{a} begin +{b} begin +{c} {inner} {outer} ?"
