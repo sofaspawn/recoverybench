@@ -1,0 +1,20 @@
+fn solve(line: &str) -> String {
+    let mut ranges: Vec<(u64, u64)> = line.split_whitespace().map(|part| {
+        let (a, b) = part.split_once(':').unwrap();
+        (a.parse().unwrap(), b.parse().unwrap())
+    }).collect();
+    ranges.sort_by_key(|range| range.0);
+    let (mut start, mut end) = ranges[0];
+    let mut total = 0;
+    for &(a, b) in &ranges[1..] {
+@P|        if start < a && b <= end { continue; }
+@OPR|        if a > end {
+@G|        if a > end + 1 {
+            total += end - start;
+            start = a;
+        }
+@OP|        end = b;
+@GR|        end = end.max(b);
+    }
+    (total + end - start).to_string()
+}

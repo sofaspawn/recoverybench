@@ -1,0 +1,19 @@
+use std::collections::VecDeque;
+
+fn solve(line: &str) -> String {
+    let mut keys = VecDeque::new();
+    for token in line.split_whitespace() {
+        let (op, key) = token.split_at(1);
+        if let Some(pos) = keys.iter().position(|&k| k == key) {
+@O|            continue;
+@P|            if op != "?" { continue; }
+@R|            if op == "~" { continue; }
+@PGR|            keys.remove(pos);
+        } else if op != "+" {
+            continue;
+        }
+        keys.push_back(key);
+        if keys.len() > 2 { keys.pop_front(); }
+    }
+    if keys.is_empty() { "-".into() } else { keys.into_iter().collect() }
+}

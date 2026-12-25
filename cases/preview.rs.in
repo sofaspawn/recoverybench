@@ -1,0 +1,13 @@
+fn solve(line: &str) -> String {
+    let (limit, message) = line.split_once(' ').unwrap();
+    let limit: usize = limit.parse().unwrap();
+    let mut text = String::new();
+    for ch in message.chars() {
+@O|        if text.chars().count() == limit { break; }
+@P|        if text.len() + ch.len_utf8() > limit { continue; }
+@G|        if text.len() + ch.len_utf8() >= limit { break; }
+@R|        if text.len() + ch.len_utf8() > limit { break; }
+        text.push(ch);
+    }
+    if text.is_empty() { "-".to_string() } else { text }
+}

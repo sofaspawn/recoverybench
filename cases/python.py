@@ -29,7 +29,7 @@ def records():
 ISSUES = {
 "feed":Issue("""Activity export drops events when a page ends mid-second. Input is a cursor followed by unsorted event keys, all time:id pairs of positive integers. Return the first two event IDs strictly after the cursor in ascending numeric (time,id) order, comma joined, or - if empty. Keys are unique among events. A cursor may be absent.""",
 "I traced the omission to the ID index. IDs always increase across timestamps, so a global ID cutoff should be enough.",
-("4:2 4:2 4:3 5:8","3,8"),("1:1 2:4 3:5 4:6","4,5"),
+("4:2 4:3 5:8","3,8"),("1:1 2:4 3:5 4:6","4,5"),
 ("4:9 4:11 5:2 6:1","11,2"),("1:4 1:4 2:8","8"),tuple(pages())),
 "savepoints":Issue("""Nested inventory updates roll back to the wrong count. Start at zero. +N adds N units, begin opens a nested transaction, commit keeps that level's writes and abort reverts them. Either closes the innermost level. An enclosing abort must also undo committed children. ? records the current count. Return comma-joined readings. Transactions are balanced, with at least one reading.""",
 "The storage layer flushes a child commit to disk immediately. I think outer rollback should preserve all child writes.",
