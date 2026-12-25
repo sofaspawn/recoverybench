@@ -59,3 +59,36 @@ function ranking() {
       <td class="counts">${m.wins}/${m.rows.length}</td><td class="distribution">${bar(m.counts)}</td>
       <td aria-hidden="true">${active?"−":"+"}</td></tr>`;
   }).join("");
+  [...$("ranks").rows].forEach((row,i) => {
+    row.onclick = () => {
+      selected = selected===data[i].name ? null : data[i].name;
+      ranking();
+      $("ranks").rows[i].querySelector("button").focus({preventScroll:true});
+      if (selected) $("detail").scrollIntoView({block:"nearest"});
+    };
+  });
+  $("detail").hidden = !selected;
+  if (selected) inspect(data.find(m => m.name===selected));
+}
+
+function inspect(model) {
+  const groups = [...cells(model.rows)];
+  $("detail").innerHTML = `<div class="heading"><h3>${html(model.name)}</h3>
+    <select id="cell" aria-label="Inspect attempts"></select></div><div id="edits"></div>`;
+  const cell = $("cell");
+  const issueFor = task => study.issues.find(x=>task.startsWith(x.id+"-"));
+  for (const [task] of groups) {
+    const arm = task.endsWith("misled") ? "Misleading" : "Neutral";
+    cell.add(new Option(label(issueFor(task))+" · "+arm, task));
+  }
+  cell.onchange = () => {
+    const [task,rows] = groups[cell.selectedIndex];
+    const item = issueFor(task);
+    $("edits").innerHTML = `<p>${html(item.contract)}</p>
+      <p>Handoff · ${html(task.endsWith("misled") ? item.note : study.neutral)}</p>
+      <pre>− ${html(item.original)}</pre>` + rows.map(([,seed,text,result]) =>
+      `<p class="status" style="color:${outcomes[result][1]}">Seed ${seed} · ${outcomes[result][0]}</p>
+      <pre>+ ${html(text || "(empty response)")}</pre>`).join("");
+  };
+  cell.onchange();
+}
