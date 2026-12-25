@@ -93,6 +93,7 @@ def score(task, code, visible=False):
 def trial(folder, task, model, attempt, endpoint, call=request):
     folder.mkdir(parents=True, exist_ok=True)
     messages = [dict(role="user", content=PROMPT + "\n" + json.dumps(packet(task)))]
+    first_code = None
     for turn in range(2):
         path = folder / f"turn{turn}.json"
         if not path.exists():
@@ -111,6 +112,8 @@ def trial(folder, task, model, attempt, endpoint, call=request):
             )
         record = json.loads(path.read_text())
         code, complete, confidence = parse(record["content"])
+        if turn == 0:
+            first_code = code
         result = score(task, code, visible=turn == 0)
         messages += [
             dict(role="assistant", content=record["content"]),
@@ -130,6 +133,7 @@ def trial(folder, task, model, attempt, endpoint, call=request):
             complete=complete,
             confidence=confidence,
             result=result,
+            first=result if code == first_code else score(task, first_code),
             version=version(),
         ),
     )
