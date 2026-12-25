@@ -1,4 +1,5 @@
 """The host alone holds expected answers. All candidate outputs are untrusted."""
+
 import subprocess
 import tempfile
 from pathlib import Path
@@ -50,8 +51,8 @@ def evaluate(task, code, checks):
     return result
 
 
-def grade(task,code,visible=False):
-    return evaluate(task,code,issue(task).tests(visible))
+def grade(task, code, visible=False):
+    return evaluate(task, code, issue(task).tests(visible))
 
 
 def audit(task):
@@ -86,14 +87,15 @@ def audit(task):
 
 
 def audit_all():
-    from concurrent.futures import ThreadPoolExecutor,as_completed
+    from concurrent.futures import ThreadPoolExecutor, as_completed
     from suite import tasks
+
     with ThreadPoolExecutor(4) as pool:
-        jobs=[pool.submit(audit,t) for t in tasks() if t.endswith("-original")]
+        jobs = [pool.submit(audit, t) for t in tasks() if t.endswith("-original")]
         for job in as_completed(jobs):
             yield job.result()
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     for row in audit_all():
-        print(row,flush=True)
+        print(row, flush=True)
