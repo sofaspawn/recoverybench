@@ -55,6 +55,8 @@ def audit(task):
         named={f for f in failed if not f.startswith("generated")}
         if result["exit"] or named!=expected or (state=="reference" and failed):
             raise RuntimeError((prefix,state,named,sorted(failed)[:6],result["stderr"]))
+        if state != "reference" and not any(k.startswith("generated") for k in failed):
+            raise RuntimeError(f"{prefix} {state} escaped all generated sessions")
         counts[state]=len(result["failed"])
     return dict(issue=prefix,sessions=len(spec.tests()),failures=counts)
 
