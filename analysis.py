@@ -57,7 +57,7 @@ def summarize(rows):
             x
             for r in graded
             for x in r["result"]["failed"]
-            if not x.startswith(("trace", "example"))
+            if not x.startswith(("generated",))
         )
     )
     for index, axis in enumerate(("language", "scenario", "condition")):
