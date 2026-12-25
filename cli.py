@@ -16,7 +16,7 @@ from suite import ROOT, tasks, packet, source, LANG
 def main():
     parser = argparse.ArgumentParser(description="RecoveryBench")
     sub = parser.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("pilot-report")
+    sub.add_parser("pilot-report").add_argument("--html", action="store_true")
     for label in (
         "list",
         "test",
@@ -53,7 +53,8 @@ def main():
             )
     a = parser.parse_args()
     if a.cmd == "pilot-report":
-        print(json.dumps(pilot_report(), indent=2))
+        data = pilot_report()
+        print(chart(data, pilot=True) if a.html else json.dumps(data, indent=2))
         return
     if a.cmd == "list":
         print(*tasks(), sep="\n")
