@@ -101,18 +101,6 @@ def summarize(rows):
         if calibrated
         else None
     )
-    # Match attempt indices before asking whether all five ports passed.
-    ports = by(rows, lambda r: (r["task"].split("-", 1)[1], r.get("attempt")))
-    complete_groups = [
-        g
-        for g in ports.values()
-        if len(g) == 5 and len({r["task"].split("-")[0] for r in g}) == 5
-    ]
-    if "attempt" in rows[0]:
-        metrics["five_language_groups"] = len(complete_groups)
-        metrics["all_languages_pass"] = ratio(
-            complete_groups, lambda g: all(r["result"]["passed"] for r in g)
-        )
     if "seconds" in rows[0]:
         metrics["median_seconds"] = median(r["seconds"] for r in rows)
     return metrics
