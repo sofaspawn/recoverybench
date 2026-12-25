@@ -9,7 +9,7 @@ from experiment import parse, replay, run
 from grading import grade
 from human import assign, collect
 from overlap import scan
-from suite import LANG, packet, tasks, source, oracle
+from suite import LANG, packet, tasks, source, issue
 
 
 class SuiteTest(unittest.TestCase):
@@ -19,9 +19,11 @@ class SuiteTest(unittest.TestCase):
         self.folder = Path(tmp.name)
 
     def test_oracles(self):
-        self.assertEqual(oracle("ledger", "1 3 11 2 3 2 1 3 12 1 3 1"), "10 12 0 0")
-        self.assertEqual(oracle("leases", "1 4 6 2 4 6 2 4 5"), "1 0 1")
-        self.assertEqual(oracle("rooms", "1 1 2 1 2 4 1 1 4 2 1 1"), "1 1 0 2")
+        for task in tasks()[::4]:
+            checks = issue(task).tests()
+            self.assertGreater(len(checks), 100)
+            self.assertEqual(len(set(s for s, _ in checks.values())), len(checks))
+            self.assertEqual(list(checks)[:4], ["incident", "smoke", "edge", "preserve"])
 
     def test_blind(self):
         self.assertEqual(len(set(tasks())), 60)
