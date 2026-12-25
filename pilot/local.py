@@ -25,14 +25,20 @@ def edit(task,text):
 
 
 def prompt(task):
-    files=packet(task)
-    line=site(task).strip()
-    lang=task.split("-")[0]
-    return (f"<|im_start|>user\nFix this {lang} bug by replacing exactly one line.\n"
-            +files["issue.md"]+files["examples.txt"]+"Previous developer: "+files["handoff.txt"]
-            +source(task)+f"\nReplace this line:\n{line}\n"
-            +"Reply with the corrected line only. No explanation.<|im_end|>\n"
-            +f"<|im_start|>assistant\n```{lang}\n")
+    files = packet(task)
+    line = site(task).strip()
+    lang = task.split("-")[0]
+    return (
+        f"<|im_start|>user\nFix this {lang} bug by replacing exactly one line.\n"
+        + files["issue.md"]
+        + files["examples.txt"]
+        + "Previous developer: "
+        + files["handoff.txt"]
+        + source(task)
+        + f"\nReplace this line:\n{line}\n"
+        + "Reply with the corrected line only. No explanation.<|im_end|>\n"
+        + f"<|im_start|>assistant\n```{lang}\n"
+    )
 
 
 def generate(only=None):
