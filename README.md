@@ -20,6 +20,8 @@ one at 12:00. The public example passes. The hidden check catches the missing ev
 
 ## Explore the results
 
+[![Five local models, 250 edits and their failure breakdown](docs/leaderboard.png)](docs/index.html)
+
 Open [docs/index.html](docs/index.html) in a browser after cloning, or build a
 single offline file with `./bench dashboard`. Filter by issue or handoff and
 select a model to inspect the actual edits.
