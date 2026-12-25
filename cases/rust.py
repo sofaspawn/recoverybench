@@ -10,6 +10,8 @@ def previews():
 
 
 def coverage():
+    yield "999998:1000000 0:1 0:1", "3"
+    yield "10:100 1:12 9:14 50:55 60:80", "99"
     for pairs in product([(1,2),(1,5),(2,3),(3,4),(4,6),(6,7)],repeat=3):
         points=set().union(*(set(range(a,b)) for a,b in pairs))
         yield " ".join(f"{a}:{b}" for a,b in pairs),str(len(points))
