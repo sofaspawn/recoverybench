@@ -24,3 +24,19 @@ def catalog():
         yield dict(id=prefix, lang=lang, name=NAMES[name], contract=spec.contract,
                    examples=packet(task)["examples.txt"], note=spec.diagnosis,
                    original=site(task).strip() if prefix in SITES else None)
+
+
+def snapshot():
+    models = []
+    for path in paths():
+        model = path.stem.lower().removesuffix("-instruct-q4_k_m")
+        name = model.replace("qwen2.5-coder-", "Qwen2.5-Coder ").replace(
+            "qwen2.5-", "Qwen2.5 ").replace("smollm2-", "SmolLM2 ")
+        rows = [[r["task"], r["seed"], r["text"], r["outcome"]] for r in load(path)]
+        models.append(dict(name=name[:-1]+name[-1].upper(), rows=rows))
+    return dict(issues=list(catalog()), models=models)
+
+
+def data_script():
+    raw = json.dumps(snapshot(), ensure_ascii=False, separators=(",", ":"))
+    return "const study = " + raw.replace("<", "\\u003c") + ";\n"
