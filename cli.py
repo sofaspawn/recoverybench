@@ -10,7 +10,7 @@ from experiment import replay, run
 from grading import grade, audit_all
 from human import assign, collect
 from overlap import scan
-from suite import tasks, packet, source, LANG
+from suite import ROOT, tasks, packet, source, LANG
 
 
 def main():
@@ -62,8 +62,14 @@ def main():
             [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"]
         )
     elif a.cmd == "audit":
+        controls = (ROOT / "evidence/controls.jsonl").read_text().splitlines()
+        expected = {r["issue"]: r for r in map(json.loads, controls)}
         for row in audit_all():
+            if row != expected.pop(row["issue"]):
+                raise ValueError(f"Control results drifted for {row['issue']}")
             print(json.dumps(row), flush=True)
+        if expected:
+            raise ValueError(f"Missing issues: {sorted(expected)}")
     elif a.cmd == "export":
         a.path.mkdir(parents=True, exist_ok=False)
         for name, text in packet(a.task).items():
