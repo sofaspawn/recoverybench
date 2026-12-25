@@ -17,7 +17,7 @@ def main():
     parser = argparse.ArgumentParser(description="RecoveryBench")
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("pilot-report")
-    for label in ("list", "test", "audit", "pilot", "public-scan", "verify"):
+    for label in ("list", "test", "audit", "pilot", "pilot-replay", "public-scan", "verify"):
         sub.add_parser(label)
     for label in ("export", "grade", "reference"):
         p = sub.add_parser(label)
