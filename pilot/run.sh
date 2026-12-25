@@ -13,3 +13,4 @@ sha256sum -c pilot/checksums
 [ -x build/native/bin/python ] || uv venv --python python3 build/native
 CMAKE_BUILD_PARALLEL_LEVEL=5 uv pip install --python build/native/bin/python llama-cpp-python==0.3.16
 build/native/bin/python -m pilot.local
+python3 -m pilot.score
