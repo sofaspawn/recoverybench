@@ -70,3 +70,16 @@ models. Check provider prices first. Limit a dry run with
 ./bench report runs/main --html > runs/main/report.html
 ./bench replay runs/main/0/python-feed-partial/0
 ```
+
+The runner shuffles trials, saves both replies and shares only the public test
+results before revision. The final module determines pass@k. Both drafts are
+graded privately to measure recovery. A provider failure interrupts collection.
+Repeat the command on the same commit to resume. Use one writer per directory.
+Malformed replies count as failed attempts. Optional `--prices prices.json` on
+report accepts USD per million tokens, such as
+`{"example-model":{"input":1,"output":2}}`. Cost estimates require provider usage.
+
+See the [study design](DESIGN.md) for the paired estimator, confidence intervals,
+calibration and contamination limits. The v1 multiple-choice experiment is
+archived under [legacy](legacy/README.md). Use commit `74ceacf` for its original
+commands. Its results are excluded from this version.
