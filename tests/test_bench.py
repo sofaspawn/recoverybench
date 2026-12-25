@@ -141,4 +141,6 @@ class SuiteTest(unittest.TestCase):
         metrics = report(self.folder, {"fixture": {"input": 1, "output": 2}})["fixture"]
         self.assertEqual(metrics["pass@1"], 1)
         self.assertEqual(metrics["total_tokens"], 60)
+        self.assertEqual(metrics["revision"]["repaired"], 1)
+        self.assertIsNone(metrics["revision"]["spoiled"])
         self.assertAlmostEqual(metrics["usd_per_success"], 0.00008)
