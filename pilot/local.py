@@ -43,25 +43,51 @@ def prompt(task):
 
 def generate(only=None):
     from llama_cpp import Llama
-    for url in (ROOT/"pilot/models.txt").read_text().splitlines():
-        path=ROOT/"build"/Path(url).name
+
+    for url in (ROOT / "pilot/models.txt").read_text().splitlines():
+        path = ROOT / "build" / Path(url).name
         if only and path.stem != only:
             continue
-        llm=Llama(model_path=str(path),n_ctx=2048,n_threads=5,n_threads_batch=6,
-                  verbose=False,seed=42)
-        rows=[]
+        llm = Llama(
+            model_path=str(path),
+            n_ctx=2048,
+            n_threads=5,
+            n_threads_batch=6,
+            verbose=False,
+            seed=42,
+        )
+        rows = []
         for prefix in SITES:
-            for state in ("partial","misled"):
-                task=f"{prefix}-{state}"
+            for state in ("partial", "misled"):
+                task = f"{prefix}-{state}"
                 for attempt in range(5):
-                    seed=731+attempt
-                    tokens=llm.tokenize(prompt(task).encode(),add_bos=False,special=True)
-                    result=llm.create_completion(tokens,max_tokens=64,temperature=.6,
-                        top_p=1,top_k=0,repeat_penalty=1,stop=["\n","```","<|im_end|>"],seed=seed)
-                    answer=result["choices"][0]
-                    rows.append(dict(task=task,seed=seed,text=answer["text"],finish=answer["finish_reason"]))
-                print(path.stem,task,flush=True)
-        (ROOT/"pilot"/(path.stem+".json")).write_text(json.dumps(rows,indent=2)+"\n")
+                    seed = 731 + attempt
+                    tokens = llm.tokenize(
+                        prompt(task).encode(), add_bos=False, special=True
+                    )
+                    result = llm.create_completion(
+                        tokens,
+                        max_tokens=64,
+                        temperature=0.6,
+                        top_p=1,
+                        top_k=0,
+                        repeat_penalty=1,
+                        stop=["\n", "```", "<|im_end|>"],
+                        seed=seed,
+                    )
+                    answer = result["choices"][0]
+                    rows.append(
+                        dict(
+                            task=task,
+                            seed=seed,
+                            text=answer["text"],
+                            finish=answer["finish_reason"],
+                        )
+                    )
+                print(path.stem, task, flush=True)
+        (ROOT / "pilot" / (path.stem + ".json")).write_text(
+            json.dumps(rows, indent=2) + "\n"
+        )
         llm.close()
 
 
