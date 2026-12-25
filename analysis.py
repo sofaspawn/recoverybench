@@ -37,7 +37,8 @@ def summarize(rows):
         broken = [r for r in rows if not r["first"]["passed"]]
         working = [r for r in rows if r["first"]["passed"]]
         metrics["revision"] = dict(
-            drafts_failed=len(broken), drafts_passed=len(working),
+            drafts_failed=len(broken),
+            drafts_passed=len(working),
             repaired=ratio(broken, lambda r: r["result"]["passed"]),
             spoiled=ratio(working, lambda r: not r["result"]["passed"]),
         )
@@ -86,10 +87,10 @@ def summarize(rows):
             metrics["paired_delta"][state] = dict(
                 pairs=len(deltas),
                 delta=mean(deltas),
-                better=sum(d>0 for d in deltas),
-                worse=sum(d<0 for d in deltas),
+                better=sum(d > 0 for d in deltas),
+                worse=sum(d < 0 for d in deltas),
                 tied=deltas.count(0),
-                descriptive_95=[boot[49], boot[1949]] if len(deltas)>1 else None,
+                descriptive_95=[boot[49], boot[1949]] if len(deltas) > 1 else None,
             )
     metrics["calibration"] = {
         t: dict(
