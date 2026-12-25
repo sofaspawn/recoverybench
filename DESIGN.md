@@ -60,3 +60,19 @@ passes. Spoilage is the reverse transition. Regression counts any newly failing
 session among programs that ran successfully relative to their own start.
 False completion is conditional on a positive claim. Brier loss excludes invalid
 confidence reports. Empty denominators produce null.
+
+## Calibration and contamination
+
+Before a confirmatory run, freeze an independent calibration sample. The report
+marks starts with fewer than five observations uncalibrated. Otherwise easy
+means at least 80% correct and hard means below 40%. Treat these as provisional
+labels for the tested population. Difficulty from the single-line pilot cannot
+be transferred to complete-module repair. Keep the final analysis sample
+separate from calibration, and retain failures and excluded runs.
+
+The [overlap screen](evidence/overlap.json) uses seven-token Jaccard similarity
+with a 0.65 threshold on issue text and source against two checksum-pinned public
+datasets. Exact duplicate screening omits the intentional identical-code arms.
+Run `./bench scan DIRECTORY` for additional source corpora. This narrow screen
+cannot establish absence from training data or detect semantic paraphrases.
+Future comparisons should reserve new issues privately before publication.
