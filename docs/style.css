@@ -103,3 +103,9 @@ pre{background:#0a0d0b;padding:12px;border-left:2px solid #42554a;white-space:pr
   th:first-child,td:first-child{display:none}
   td:nth-child(2) button{text-align:left;white-space:normal}
 }
+@media(min-width:651px) and (max-width:850px){
+  .counts{display:none}
+  .distribution{display:table-cell;width:24%}
+  .legend{display:flex}
+  th,td{padding-inline:8px}
+}
