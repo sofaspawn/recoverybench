@@ -18,6 +18,8 @@ def taxes():
 
 
 def revisions():
+    yield "team:10 team:9 team:10 team:11", "team:10,team:11"
+    yield "constructor:2 constructor:1 x:1000000", "constructor:2,x:1000000"
     for events in product(["a:1","a:2","a:10","b:1","b:3","b:2"],repeat=4):
         parts=[(s[0],int(s[2:])) for s in events]
         keep=[s for i,s in enumerate(events) if all(k!=parts[i][0] or v<parts[i][1] for k,v in parts[:i])]
