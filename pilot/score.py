@@ -9,6 +9,10 @@ from suite import ROOT
 
 def read(path):
     rows=json.loads(path.read_text())
+    return validate(rows)
+
+
+def validate(rows):
     expected=[(f"{prefix}-{state}",731+i) for prefix in SITES
               for state in ("partial","misled") for i in range(5)]
     if [(r["task"],r["seed"]) for r in rows]!=expected:
