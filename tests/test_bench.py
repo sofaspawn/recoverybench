@@ -29,7 +29,7 @@ class SuiteTest(unittest.TestCase):
         self.assertEqual(len(set(tasks())), 60)
         for task in tasks():
             self.assertNotIn("@", source(task))
-            self.assertEqual(len(packet(task)), 3)
+            self.assertEqual(len(packet(task)), 5)
             self.assertNotEqual(source(task), source(task, True))
         self.assertEqual(scan()["duplicates"], [])
         (self.folder / "copy.py").write_text(source(tasks()[0]))
@@ -64,16 +64,16 @@ class SuiteTest(unittest.TestCase):
             pass_at(4, 1, 5)
         rows = [
             dict(
-                task="python-rooms-" + state,
+                task="python-feed-" + state,
                 complete=True,
-                result=dict(passed=state == "clean", visible=True, failed=[]),
+                result=dict(passed=state == "misled", visible=True, failed=[]),
             )
-            for state in ("clean", "partial")
+            for state in ("misled", "partial")
             for _ in range(5)
         ]
         summary = summarize(rows)
         self.assertEqual(summary["pass@5"], 0.5)
-        self.assertEqual(summary["paired_delta"]["partial"]["delta"], -1)
+        self.assertEqual(summary["paired_delta"]["misled"]["delta"], 1)
         self.assertEqual(summary["false_completion"], 0.5)
 
     def test_human_collection(self):
@@ -94,7 +94,7 @@ class SuiteTest(unittest.TestCase):
         self.assertIn("execution", result["failed"])
 
     def test_resume_and_replay(self):
-        task = "python-rooms-partial"
+        task = "python-feed-partial"
 
         def response(code):
             text = json.dumps(dict(source=code, complete=True, confidence=0.9))
