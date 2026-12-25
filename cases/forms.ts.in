@@ -1,0 +1,17 @@
+function decode(raw: string): string {
+@O|    return decodeURIComponent(raw);
+@P|    return decodeURIComponent(raw).replaceAll("+", " ");
+@GR|    return decodeURIComponent(raw.replaceAll("+", " "));
+}
+
+function solve(line: string): string {
+    const values: string[] = [];
+    for (const pair of line.split("&")) {
+        const eq = pair.indexOf("=");
+        const name = decode(pair.slice(0, eq));
+        const value = decode(pair.slice(eq + 1));
+@G|        if (name === "q" && value) values.push("[" + value + "]");
+@OPR|        if (name === "q") values.push("[" + value + "]");
+    }
+    return values.join(",") || "-";
+}

@@ -1,0 +1,15 @@
+function tax(cents: number, basisPoints: number): number {
+    const raw = cents * basisPoints / 10000;
+@P|    if (raw < 0) {
+@P|        const whole = Math.trunc(raw);
+@P|        return whole - raw === 0.5 ? whole - 1 : whole;
+@P|    }
+@G|    if (raw < 0) return Math.floor(raw);
+@R|    if (raw < 0) return -Math.round(-raw);
+    return Math.round(raw);
+}
+
+function solve(line: string): string {
+    const [amount, rate] = line.split(" ").map(Number);
+    return String(tax(amount, rate));
+}

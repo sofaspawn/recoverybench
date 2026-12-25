@@ -1,0 +1,17 @@
+function solve(line: string): string {
+@OGR|    const latest = new Map<string, number>();
+@P|    const latest = new Map<string, string>();
+    const accepted: string[] = [];
+    for (const token of line.split(" ")) {
+        const [key, raw] = token.split(":");
+@P|        const revision = raw;
+@OGR|        const revision = Number(raw);
+        const previous = latest.get(key);
+@O|        if (previous === revision) continue;
+@PR|        if (previous !== undefined && previous >= revision) continue;
+@G|        if (previous !== undefined && previous > revision) continue;
+        latest.set(key, revision);
+        accepted.push(token);
+    }
+    return accepted.join(",");
+}
