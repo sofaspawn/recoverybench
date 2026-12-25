@@ -42,11 +42,20 @@ def executable(task,code):
 
 
 def packet(task):
-    spec=issue(task)
-    lang,_,state=task.split("-")
-    note = spec.diagnosis if state=="misled" else "I have no diagnosis yet. Please investigate the reported behavior."
-    return {"issue.md":spec.contract+"\nEach input line is independent. Preserve the solve interface. Use the standard library only.\n",
-            "handoff.txt":note+"\n",
-            "module."+LANG[lang]:source(task),
-            "driver.txt":executable(task,"MODULE"),
-            "examples.txt":"".join(f"{line} => {answer}\n" for line,answer in spec.tests(True).values())}
+    spec = issue(task)
+    lang, _, state = task.split("-")
+    note = (
+        spec.diagnosis
+        if state == "misled"
+        else "I have no diagnosis yet. Please investigate the reported behavior."
+    )
+    return {
+        "issue.md": spec.contract
+        + "\nEach input line is independent. Preserve the solve interface. Use the standard library only.\n",
+        "handoff.txt": note + "\n",
+        "module." + LANG[lang]: source(task),
+        "driver.txt": executable(task, "MODULE"),
+        "examples.txt": "".join(
+            f"{line} => {answer}\n" for line, answer in spec.tests(True).values()
+        ),
+    }
