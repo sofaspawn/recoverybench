@@ -1,0 +1,15 @@
+{"issue": "cpp-blocks", "sessions": 244, "failures": {"original": 68, "partial": 15, "regressed": 17, "reference": 0}}
+{"issue": "cpp-frames", "sessions": 220, "failures": {"original": 74, "partial": 37, "regressed": 13, "reference": 0}}
+{"issue": "cpp-median", "sessions": 758, "failures": {"original": 425, "partial": 135, "regressed": 179, "reference": 0}}
+{"issue": "go-limiter", "sessions": 796, "failures": {"original": 618, "partial": 304, "regressed": 295, "reference": 0}}
+{"issue": "go-paths", "sessions": 1106, "failures": {"original": 187, "partial": 53, "regressed": 220, "reference": 0}}
+{"issue": "go-queue", "sessions": 628, "failures": {"original": 31, "partial": 4, "regressed": 114, "reference": 0}}
+{"issue": "python-feed", "sessions": 328, "failures": {"original": 131, "partial": 207, "regressed": 325, "reference": 0}}
+{"issue": "python-records", "sessions": 132, "failures": {"original": 120, "partial": 100, "regressed": 64, "reference": 0}}
+{"issue": "python-savepoints", "sessions": 260, "failures": {"original": 129, "partial": 65, "regressed": 66, "reference": 0}}
+{"issue": "rust-coverage", "sessions": 222, "failures": {"original": 60, "partial": 16, "regressed": 61, "reference": 0}}
+{"issue": "rust-preview", "sessions": 516, "failures": {"original": 383, "partial": 101, "regressed": 173, "reference": 0}}
+{"issue": "rust-recency", "sessions": 1297, "failures": {"original": 156, "partial": 94, "regressed": 28, "reference": 0}}
+{"issue": "typescript-forms", "sessions": 220, "failures": {"original": 93, "partial": 92, "regressed": 92, "reference": 0}}
+{"issue": "typescript-refunds", "sessions": 710, "failures": {"original": 39, "partial": 103, "regressed": 174, "reference": 0}}
+{"issue": "typescript-revisions", "sessions": 1302, "failures": {"original": 814, "partial": 304, "regressed": 746, "reference": 0}}
