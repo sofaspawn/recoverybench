@@ -98,3 +98,16 @@ Return the edited module, even at timeout, and a submission.json such as
 `./bench collect runs/humans/py0` and `./bench humans runs/humans` to score and
 aggregate. Report participant counts, task coverage, time and success separately
 from model scores because the tools and time limits differ.
+
+## Evidence so far
+
+[The localized pilot](pilot/README.md) contains 250 generated edits and their
+container outcomes. Four models solved no tasks. A fifth, larger model solved
+11 of its 50 attempts across two issues. These floor effects leave the
+primary research question open. The complete-module workflow has been smoke
+tested with a real local model on both feed handoffs. The full frontier-model
+study and developer baseline remain unmeasured.
+
+For a commit-by-commit explanation use
+`git log --reverse --format='%h %s' 74ceacf..HEAD`. Each subject describes the
+change. Inspect its patch with `git show HASH`.
