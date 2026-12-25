@@ -50,3 +50,20 @@ def pilot_report():
         result["misled_minus_partial"] = mean(wins[1::2]) / 5 - mean(wins[::2]) / 5
         results[path.stem] = result
     return results
+
+
+def outcome_bar(counts):
+    labels = [
+        ("pass", "Passed", "var(--success,#168a68)"),
+        ("hidden", "Private failure", "var(--chart-2,#2d86b0)"),
+        ("visible", "Public failure", "var(--chart-3,#b2813c)"),
+        ("unchanged", "Unchanged", "var(--chart-4,#8c65c4)"),
+        ("execution", "Did not run", "var(--destructive,#bd4f56)"),
+    ]
+    parts, legend = [], []
+    for key, name, color in labels:
+        n = counts.get(key, 0)
+        parts.append(f'<i style="flex:{n};background:{color};border-radius:0"></i>')
+        legend.append(f'<small><b style="color:{color}">●</b> {name} {n}</small>')
+    return ('<span style="display:flex;overflow:hidden;margin:5px 0">' +
+            "".join(parts) + '</span>' + " &nbsp; ".join(legend))
