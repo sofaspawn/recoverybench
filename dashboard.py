@@ -34,7 +34,7 @@ def snapshot():
             "qwen2.5-", "Qwen2.5 ").replace("smollm2-", "SmolLM2 ")
         rows = [[r["task"], r["seed"], r["text"], r["outcome"]] for r in load(path)]
         models.append(dict(name=name[:-1]+name[-1].upper(), rows=rows))
-    return dict(issues=list(catalog()), models=models)
+    return dict(issues=list(catalog()), models=models, neutral=packet("python-feed-partial")["handoff.txt"].strip())
 
 
 def data_script():
