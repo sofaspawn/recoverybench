@@ -21,7 +21,7 @@ def validate(rows):
         for i in range(5)
     ]
     if [(r["task"], r["seed"]) for r in rows] != expected:
-        raise ValueError(f"Invalid pilot cells in {path}")
+        raise ValueError("Pilot arms or seeds are missing or out of order")
     return rows
 
 
