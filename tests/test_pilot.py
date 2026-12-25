@@ -20,6 +20,12 @@ class LocalizedRepairTest(unittest.TestCase):
             replacement = repaired[original.index(site(task))]
             self.assertEqual(edit(task, replacement), source(task, True))
 
+    def test_incomplete_archive(self):
+        from pilot.score import validate
+
+        with self.assertRaises(ValueError):
+            validate([])
+
     def test_frozen_prompts(self):
         import hashlib
 
