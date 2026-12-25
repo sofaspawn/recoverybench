@@ -182,4 +182,8 @@ def replay(folder):
     actual = score(row["task"], code)
     if any(actual[k] != v for k, v in row["result"].items() if k != "stderr"):
         raise ValueError(f"Replay mismatch: {actual}")
+    draft = json.loads((folder / "turn0.json").read_text())["content"]
+    first = score(row["task"], parse(draft)[0])
+    if any(first[k] != v for k, v in row["first"].items() if k != "stderr"):
+        raise ValueError("First draft replay mismatch")
     return actual
