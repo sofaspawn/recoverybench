@@ -35,6 +35,15 @@ class SuiteTest(unittest.TestCase):
         (self.folder / "copy.py").write_text(source(tasks()[0]))
         self.assertEqual(scan(self.folder)["matches"][0]["jaccard"], 1)
 
+    def test_diagnosis_is_the_only_change(self):
+        for task in tasks():
+            if not task.endswith("-partial"):
+                continue
+            neutral = packet(task)
+            misled = packet(task.replace("-partial", "-misled"))
+            self.assertNotEqual(neutral.pop("handoff.txt"), misled.pop("handoff.txt"))
+            self.assertEqual(neutral, misled)
+
     def test_rotation(self):
         for lang in LANG:
             assigned = []
