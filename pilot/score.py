@@ -13,9 +13,13 @@ def read(path):
 
 
 def validate(rows):
-    expected=[(f"{prefix}-{state}",731+i) for prefix in SITES
-              for state in ("partial","misled") for i in range(5)]
-    if [(r["task"],r["seed"]) for r in rows]!=expected:
+    expected = [
+        (f"{prefix}-{state}", 731 + i)
+        for prefix in SITES
+        for state in ("partial", "misled")
+        for i in range(5)
+    ]
+    if [(r["task"], r["seed"]) for r in rows] != expected:
         raise ValueError(f"Invalid pilot cells in {path}")
     return rows
 
