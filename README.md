@@ -19,3 +19,19 @@ navigation or the ability to maintain an entire repository.
 | C++20 | Fragmented telemetry frames, aligned allocation, signed median |
 | Go | Rolling quotas, queue cancellation, lexical paths |
 | TypeScript | Form decoding, refund rounding, event revisions |
+
+## Verify a checkout
+
+Run `./bench verify` from the repository root. Use Linux with Python 3.11+,
+Git, Cargo and rootless Podman with cgroup v2. The first run needs network access
+to download locked crates, five digest-pinned compiler images and two public
+datasets. Verification replays saved edits in containers without model weights
+or API keys. Allow several minutes for cold Go builds.
+
+| Command | Checks |
+|---|---|
+| `./bench test` | Pair equality, scoring, replay, protocol and prompt integrity |
+| `./bench audit` | 45 negative controls and 15 references across 8,739 sessions |
+| `./bench public-scan` | Lexical overlap against 1,138 HumanEval and MBPP records |
+| `./bench pilot-replay` | Rebuild and regrade the archived edits |
+| `./bench pilot-report` | Summarize localized repair outcomes without inference |
