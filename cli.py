@@ -1,5 +1,4 @@
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import subprocess
@@ -8,7 +7,7 @@ import sys
 from charts import chart, pilot_report
 from analysis import report, summarize
 from experiment import replay, run
-from grading import grade, audit
+from grading import grade, audit_all
 from human import assign, collect
 from overlap import scan
 from suite import tasks, packet, source, LANG
@@ -55,12 +54,8 @@ def main():
             [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"]
         )
     elif a.cmd == "audit":
-        with ThreadPoolExecutor(4) as pool:
-            for task, failed in pool.map(audit, tasks()):
-                print(
-                    task, *[f for f in failed if not f.startswith("trace")], flush=True
-                )
-        print("60 faulty starts rejected, 15 reference programs passed.")
+        for row in audit_all():
+            print(json.dumps(row), flush=True)
     elif a.cmd == "export":
         a.path.mkdir(parents=True, exist_ok=False)
         for name, text in packet(a.task).items():
