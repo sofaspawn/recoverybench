@@ -12,13 +12,17 @@ def freeze(rows):
 
 
 def load(path):
-    return validate(
+    rows = validate(
         [
             row
             for line in path.with_suffix(".jsonl").read_text().splitlines()
             for row in json.loads(line)
         ]
     )
+    outcomes = {"pass", "unchanged", "execution", "visible", "hidden"}
+    if any(r["outcome"] not in outcomes for r in rows):
+        raise ValueError(f"Unknown pilot outcome for {path.stem}")
+    return rows
 
 
 def verify():
