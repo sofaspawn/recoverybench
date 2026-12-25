@@ -22,6 +22,8 @@ def queues():
 
 
 def paths():
+    yield "../project/.hidden/../..cache", "../project/..cache"
+    yield "/x//.././../../etc/", "/etc"
     for parts in product(["lib","bin","..",".",""],repeat=4):
         for root in ("","/"):
             path=root+"/".join(parts)
