@@ -33,6 +33,14 @@ def summarize(rows):
         for k in (1, 5)
         if min(map(len, groups.values())) >= k
     }
+    if all("first" in r for r in rows):
+        broken = [r for r in rows if not r["first"]["passed"]]
+        working = [r for r in rows if r["first"]["passed"]]
+        metrics["revision"] = dict(
+            drafts_failed=len(broken), drafts_passed=len(working),
+            repaired=ratio(broken, lambda r: r["result"]["passed"]),
+            spoiled=ratio(working, lambda r: not r["result"]["passed"]),
+        )
     claimed = [r for r in rows if r["complete"]]
     visible = [r for r in rows if r["result"]["visible"]]
     metrics.update(
