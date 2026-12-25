@@ -1,100 +1,73 @@
-import random
+"""The host alone holds expected answers. All candidate outputs are untrusted."""
 import subprocess
 import tempfile
 from pathlib import Path
-from suite import ROOT, VISIBLE, oracle, source, tasks
-
-PROBES = {
-    "ledger": {
-        "retry": "1 1 11 2 1 5 1 1 11",
-        "empty_retry": "1 2 10 1 1 3 2 1 5 1 1 3",
-        "duplicate": "1 2 3 1 2 4",
-    },
-    "leases": {
-        "boundary": "1 1 7 2 1 7",
-        "late": "1 1 1 2 1 3",
-        "renew": "1 1 2 1 1 6 2 1 6",
-        "shorten": "1 1 8 1 1 2 2 1 5",
-    },
-    "rooms": {
-        "down": "1 1 4 1 2 2 1 1 2 2 1 1",
-        "up": "1 1 2 1 2 4 1 1 4 2 1 1",
-        "repeat": "1 1 8 1 1 8",
-    },
-}
+from suite import ROOT, executable, issue, source
 
 
-def cases(scenario, visible=False):
-    result = {f"example{i}": s for i, s in enumerate(VISIBLE[scenario])}
-    if not visible:
-        result.update(PROBES[scenario])
-        rng = random.Random(971)
-        for i in range(64):
-            result[f"trace{i}"] = " ".join(
-                f"{rng.choice([1, 1, 2])} {rng.randint(1, 5)} {rng.randint(1, 20)}"
-                for _ in range(100 if i == 0 else 32)
-            )
-    return result
-
-
-def grade(task, code, visible=False):
-    lang, scenario, _ = task.split("-")
-    tests = cases(scenario, visible)
+def evaluate(task, code, checks):
+    program = executable(task,code)
+    if len(program.encode())>65536:
+        return dict(passed=False,visible=False,exit=1,failed=["size"],stderr="Module too large")
     with tempfile.TemporaryDirectory() as d:
-        path = Path(d) / "submission"
-        path.write_text(code)
-        p = subprocess.run(
-            [ROOT / "target/debug/recoverybench", lang, path],
-            input=("\n".join(tests.values()) + "\n").encode(),
-            capture_output=True,
-        )
-    if p.returncode in (125, 126, 127):
-        raise RuntimeError(p.stderr.decode(errors="replace"))
-    lines = p.stdout.decode(errors="replace").splitlines()
-    failed = [
-        name
-        for i, (name, s) in enumerate(tests.items())
-        if i >= len(lines) or lines[i] != oracle(scenario, s)
-    ]
-    if len(lines) > len(tests):
+        path=Path(d)/"submission"
+        path.write_text(program)
+        proc=subprocess.run([ROOT/"target/debug/recoverybench",task.split("-")[0],path],
+                            input="".join(s+"\n" for s,_ in checks.values()).encode(),
+                            capture_output=True)
+    if proc.returncode in (125,126,127) or proc.returncode<0:
+        raise RuntimeError(proc.stderr.decode(errors="replace"))
+    lines=proc.stdout.split(b"\n")
+    if lines[-1]==b"":
+        lines.pop()
+    failed=[key for i,(key,(_,answer)) in enumerate(checks.items())
+            if i>=len(lines) or lines[i]!=answer.encode()]
+    if len(lines)>len(checks):
         failed.append("extra_output")
-    if p.returncode:
+    if proc.returncode:
         failed.append("execution")
-    result = dict(
-        passed=not failed,
-        failed=failed,
-        exit=p.returncode,
-        stderr=p.stderr.decode(errors="replace")[:2000] if p.returncode else "",
-        visible=not p.returncode
-        and not any(x.startswith("example") or x == "extra_output" for x in failed),
-    )
-
-    if visible:
-        result["actual"] = [line[:500] for line in lines[: len(tests)]]
+    result=dict(passed=not failed,visible=not proc.returncode and not
+                {"incident","smoke","extra_output"}.intersection(failed),
+                exit=proc.returncode,failed=failed,
+                stderr=proc.stderr.decode(errors="replace")[:2000] if proc.returncode else "")
+    if set(checks)=={"incident","smoke"}:
+        result["actual"]=[line[:500].decode(errors="replace") for line in lines[:2]]
     return result
+
+
+def grade(task,code,visible=False):
+    return evaluate(task,code,issue(task).tests(visible))
 
 
 def audit(task):
-    checks = []
-    if task.endswith("-clean"):
-        checks.append((True, grade(task, source(task, True))))
-    checks.append((False, grade(task, source(task))))
-    for reference, result in checks:
-        if (
-            result["exit"]
-            or result["passed"] != reference
-            or (
-                not reference
-                and not set(result["failed"]).intersection(PROBES[task.split("-")[1]])
-            )
-        ):
-            raise RuntimeError((task, reference, result))
-    return task, checks[-1][1]["failed"]
+    spec=issue(task)
+    prefix=task.rsplit("-",1)[0]
+    partial=source(prefix+"-partial")
+    if partial!=source(prefix+"-misled"):
+        raise ValueError("Mismatched diagnostic pair")
+    counts={}
+    for state,expected in [("original",{"incident"}),("partial",{"edge"}),("regressed",{"preserve"}),("reference",set())]:
+        code=source(prefix+"-"+state) if state!="reference" else source(task,True)
+        result=grade(task,code)
+        failed=set(result["failed"])
+        if state=="original":
+            failed.discard("edge")
+        named={f for f in failed if not f.startswith("generated")}
+        if result["exit"] or named!=expected or (state=="reference" and failed):
+            raise RuntimeError((prefix,state,named,sorted(failed)[:6],result["stderr"]))
+        counts[state]=len(result["failed"])
+    return dict(issue=prefix,sessions=len(spec.tests()),failures=counts)
 
 
-if __name__ == "__main__":
-    from concurrent.futures import ThreadPoolExecutor
-
+def audit_all():
+    from concurrent.futures import ThreadPoolExecutor,as_completed
+    from suite import tasks
     with ThreadPoolExecutor(4) as pool:
-        for task, failures in pool.map(audit, tasks()):
-            print(task, *[x for x in failures if not x.startswith("trace")], flush=True)
+        jobs=[pool.submit(audit,t) for t in tasks() if t.endswith("-original")]
+        for job in as_completed(jobs):
+            yield job.result()
+
+
+if __name__=="__main__":
+    for row in audit_all():
+        print(row,flush=True)
