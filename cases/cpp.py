@@ -17,6 +17,10 @@ def blocks():
 
 
 def medians():
+    yield "-2147483648 -2147483647", "-2147483648"
+    yield "2147483647 2147483646", "2147483646"
+    yield "-2147483648 2147483647", "-1"
+    yield "0", "0"
     for sample in product([-5,-2,0,1,4],repeat=4):
         for values in (sample,sample[:3]):
             xs=sorted(values)
