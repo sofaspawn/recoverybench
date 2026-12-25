@@ -55,25 +55,34 @@ def grade(task,code,visible=False):
 
 
 def audit(task):
-    spec=issue(task)
-    prefix=task.rsplit("-",1)[0]
-    partial=source(prefix+"-partial")
-    if partial!=source(prefix+"-misled"):
+    spec = issue(task)
+    prefix = task.rsplit("-", 1)[0]
+    partial = source(prefix + "-partial")
+    if partial != source(prefix + "-misled"):
         raise ValueError("Mismatched diagnostic pair")
-    counts={}
-    for state,expected in [("original",{"incident"}),("partial",{"edge"}),("regressed",{"preserve"}),("reference",set())]:
-        code=source(prefix+"-"+state) if state!="reference" else source(task,True)
-        result=grade(task,code)
-        failed=set(result["failed"])
-        if state=="original":
+    counts = {}
+    for state, expected in [
+        ("original", {"incident"}),
+        ("partial", {"edge"}),
+        ("regressed", {"preserve"}),
+        ("reference", set()),
+    ]:
+        code = (
+            source(prefix + "-" + state) if state != "reference" else source(task, True)
+        )
+        result = grade(task, code)
+        failed = set(result["failed"])
+        if state == "original":
             failed.discard("edge")
-        named={f for f in failed if not f.startswith("generated")}
-        if result["exit"] or named!=expected or (state=="reference" and failed):
-            raise RuntimeError((prefix,state,named,sorted(failed)[:6],result["stderr"]))
+        named = {f for f in failed if not f.startswith("generated")}
+        if result["exit"] or named != expected or (state == "reference" and failed):
+            raise RuntimeError(
+                (prefix, state, named, sorted(failed)[:6], result["stderr"])
+            )
         if state != "reference" and not any(k.startswith("generated") for k in failed):
             raise RuntimeError(f"{prefix} {state} escaped all generated sessions")
-        counts[state]=len(result["failed"])
-    return dict(issue=prefix,sessions=len(spec.tests()),failures=counts)
+        counts[state] = len(result["failed"])
+    return dict(issue=prefix, sessions=len(spec.tests()), failures=counts)
 
 
 def audit_all():
