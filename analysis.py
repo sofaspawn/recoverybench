@@ -113,6 +113,7 @@ def summarize(rows):
         else None
     )
     if "seconds" in rows[0]:
+        metrics.pop("pass@5", None)
         metrics["median_seconds"] = median(r["seconds"] for r in rows)
     return metrics
 
