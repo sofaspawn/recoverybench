@@ -16,3 +16,11 @@ class DashboardTest(unittest.TestCase):
         self.assertIn(data_script(), document)
         for dependency in ('<script src=', '<img src=', 'rel="stylesheet"'):
             self.assertNotIn(dependency, document)
+
+    def test_only_starting_code_is_exported(self):
+        from suite import source
+
+        for issue in snapshot()["issues"]:
+            self.assertEqual(set(issue["starts"]), {"original", "partial", "regressed"})
+            for state, code in issue["starts"].items():
+                self.assertEqual(code, source(issue["id"] + "-" + state))
