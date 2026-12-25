@@ -25,6 +25,12 @@ def chart(results, pilot=False):
     else:
         html.append("<b>Free-form repair · exact behavioral pass rates</b>")
     for name, scores in results.items():
+        if pilot:
+            label = name.lower().removesuffix("-instruct-q4_k_m")
+            html.append(f"<section><b>{escape(label)}</b> · "
+                        f'pass@1 {scores["pass@1"]:.0%} · pass@5 {scores["pass@5"]:.0%}')
+            html.append(outcome_bar(scores["outcomes"]) + "</section>")
+            continue
         html.append(f"<section><b>{escape(name)}</b>")
         for key in ("pass@1", "pass@5"):
             if key in scores:
