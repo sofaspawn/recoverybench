@@ -25,19 +25,27 @@ def validate(rows):
 
 
 def replay(rows):
-    jobs={}
+    jobs = {}
     with ThreadPoolExecutor(3) as pool:
         for row in rows:
-            task=row["task"]
-            code=edit(task,row["text"])
+            task = row["task"]
+            code = edit(task, row["text"])
             if code not in jobs:
-                jobs[code]=pool.submit(grade,task,code)
+                jobs[code] = pool.submit(grade, task, code)
         for row in rows:
-            task=row["task"]
-            result=jobs[edit(task,row["text"])].result()
-            row["outcome"]=("pass" if result["passed"] else "execution" if result["exit"]
-                            else "unchanged" if row["text"].strip()==site(task).strip()
-                            else "hidden" if result["visible"] else "visible")
+            task = row["task"]
+            result = jobs[edit(task, row["text"])].result()
+            row["outcome"] = (
+                "pass"
+                if result["passed"]
+                else "execution"
+                if result["exit"]
+                else "unchanged"
+                if row["text"].strip() == site(task).strip()
+                else "hidden"
+                if result["visible"]
+                else "visible"
+            )
     return rows
 
 
