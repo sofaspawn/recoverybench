@@ -12,6 +12,9 @@ def forms():
 
 
 def taxes():
+    yield "-1000000 10000", "-1000000"
+    yield "999999 0", "0"
+    yield "999999 9999", "999899"
     for cents,rate in product(range(-50,51),[100,250,500,1000,1500,2500,7500]):
         amount=Decimal(cents*rate)/10000
         yield f"{cents} {rate}",str(int(amount.quantize(1,rounding=ROUND_HALF_UP)))
