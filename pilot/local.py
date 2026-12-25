@@ -35,10 +35,12 @@ def prompt(task):
             +f"<|im_start|>assistant\n```{lang}\n")
 
 
-def generate():
+def generate(only=None):
     from llama_cpp import Llama
     for url in (ROOT/"pilot/models.txt").read_text().splitlines():
         path=ROOT/"build"/Path(url).name
+        if only and path.stem != only:
+            continue
         llm=Llama(model_path=str(path),n_ctx=2048,n_threads=5,n_threads_batch=6,
                   verbose=False,seed=42)
         rows=[]
