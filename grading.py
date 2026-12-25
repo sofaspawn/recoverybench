@@ -6,32 +6,47 @@ from suite import ROOT, executable, issue, source
 
 
 def evaluate(task, code, checks):
-    program = executable(task,code)
-    if len(program.encode())>65536:
-        return dict(passed=False,visible=False,exit=1,failed=["size"],stderr="Module too large")
+    program = executable(task, code)
+    if len(program.encode()) > 65536:
+        return dict(
+            passed=False,
+            visible=False,
+            exit=1,
+            failed=["size"],
+            stderr="Module too large",
+        )
     with tempfile.TemporaryDirectory() as d:
-        path=Path(d)/"submission"
+        path = Path(d) / "submission"
         path.write_text(program)
-        proc=subprocess.run([ROOT/"target/debug/recoverybench",task.split("-")[0],path],
-                            input="".join(s+"\n" for s,_ in checks.values()).encode(),
-                            capture_output=True)
-    if proc.returncode in (125,126,127) or proc.returncode<0:
+        proc = subprocess.run(
+            [ROOT / "target/debug/recoverybench", task.split("-")[0], path],
+            input="".join(s + "\n" for s, _ in checks.values()).encode(),
+            capture_output=True,
+        )
+    if proc.returncode in (125, 126, 127) or proc.returncode < 0:
         raise RuntimeError(proc.stderr.decode(errors="replace"))
-    lines=proc.stdout.split(b"\n")
-    if lines[-1]==b"":
+    lines = proc.stdout.split(b"\n")
+    if lines[-1] == b"":
         lines.pop()
-    failed=[key for i,(key,(_,answer)) in enumerate(checks.items())
-            if i>=len(lines) or lines[i]!=answer.encode()]
-    if len(lines)>len(checks):
+    failed = [
+        key
+        for i, (key, (_, answer)) in enumerate(checks.items())
+        if i >= len(lines) or lines[i] != answer.encode()
+    ]
+    if len(lines) > len(checks):
         failed.append("extra_output")
     if proc.returncode:
         failed.append("execution")
-    result=dict(passed=not failed,visible=not proc.returncode and not
-                {"incident","smoke","extra_output"}.intersection(failed),
-                exit=proc.returncode,failed=failed,
-                stderr=proc.stderr.decode(errors="replace")[:2000] if proc.returncode else "")
-    if set(checks)=={"incident","smoke"}:
-        result["actual"]=[line[:500].decode(errors="replace") for line in lines[:2]]
+    result = dict(
+        passed=not failed,
+        visible=not proc.returncode
+        and not {"incident", "smoke", "extra_output"}.intersection(failed),
+        exit=proc.returncode,
+        failed=failed,
+        stderr=proc.stderr.decode(errors="replace")[:2000] if proc.returncode else "",
+    )
+    if set(checks) == {"incident", "smoke"}:
+        result["actual"] = [line[:500].decode(errors="replace") for line in lines[:2]]
     return result
 
 
