@@ -143,14 +143,19 @@ def trial(folder, task, model, attempt, endpoint, call=request):
 
 def run(folder, models, attempts, selected, endpoint, seed=42):
     if (
-        attempts < 1
+        not models
+        or attempts < 1
         or len(set(models)) != len(models)
         or not selected
         or len(set(selected)) != len(selected)
     ):
         raise ValueError("Require positive attempts, distinct models and tasks")
+    for task in selected:
+        packet(task)
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / "manifest.json"
+    if not path.exists() and any(folder.iterdir()):
+        raise ValueError("New studies need an empty output directory")
     manifest = dict(
         models=models,
         attempts=attempts,
