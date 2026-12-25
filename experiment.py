@@ -32,10 +32,11 @@ def version():
             "experiment.py",
             "grading.py",
             "images.lock",
+            "Cargo.lock",
             "src/main.rs",
         )
     ]
-    files += sorted((ROOT / "tasks").glob("*"))
+    files += sorted(f for f in (ROOT / "cases").glob("*") if f.is_file())
     return digest("".join(digest(f.read_text()) for f in files))
 
 
