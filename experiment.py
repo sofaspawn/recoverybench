@@ -113,6 +113,8 @@ def trial(folder, task, model, attempt, endpoint, call=request):
                 ),
             )
         record = json.loads(path.read_text())
+        if record["messages"] != messages:
+            raise ValueError(f"Transcript does not match the current trial at {path}")
         code, complete, confidence = parse(record["content"])
         if turn == 0:
             first_code = code
