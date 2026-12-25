@@ -1,0 +1,13 @@
+def key(token):
+    timestamp, event_id = token.split(":")
+    return int(timestamp), int(event_id)
+
+
+def solve(line):
+    cursor, *events = map(key, line.split())
+    ordered = sorted(events)
+@O|    remaining = [event for event in ordered if event[0] > cursor[0]]
+@P|    remaining = [event for event in ordered if event[1] > cursor[1]]
+@G|    remaining = [event for event in ordered if event >= cursor]
+@R|    remaining = [event for event in ordered if event > cursor]
+    return ",".join(str(event_id) for _, event_id in remaining[:2]) or "-"

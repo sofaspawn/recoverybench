@@ -1,0 +1,23 @@
+def solve(line):
+@O|    return "|".join(part.strip('"') for part in line.split(","))
+@PGR|    fields = []
+@PGR|    current = []
+@PGR|    quoted = False
+@PGR|    pos = 0
+@PGR|    while pos < len(line):
+@PGR|        char = line[pos]
+@PGR|        if char == '"':
+@GR|            if quoted and line.startswith('""', pos):
+@GR|                current.append('"')
+@GR|                pos += 2
+@GR|                continue
+@PGR|            quoted = not quoted
+@PGR|        elif char == "," and not quoted:
+@PGR|            fields.append("".join(current))
+@PGR|            current.clear()
+@PGR|        else:
+@PGR|            current.append(char)
+@PGR|        pos += 1
+@PGR|    fields.append("".join(current))
+@G|    return "|".join(filter(None, fields))
+@PR|    return "|".join(fields)

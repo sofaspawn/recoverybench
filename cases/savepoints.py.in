@@ -1,0 +1,24 @@
+def solve(line):
+    count = 0
+    snapshots = []
+    readings = []
+    for token in line.split():
+        if token == "begin":
+@O|            snapshots[:] = [count]
+@PGR|            snapshots.append(count)
+        elif token == "commit":
+@O|            snapshots.clear()
+@PGR|            snapshots.pop()
+@P|            if snapshots:
+@P|                snapshots[-1] = count
+        elif token == "abort":
+@O|            if snapshots:
+@O|                count = snapshots.pop()
+@G|            count = snapshots[0]
+@G|            snapshots.pop()
+@PR|            count = snapshots.pop()
+        elif token == "?":
+            readings.append(str(count))
+        else:
+            count += int(token)
+    return ",".join(readings)
