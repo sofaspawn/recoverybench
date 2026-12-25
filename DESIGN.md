@@ -1,0 +1,29 @@
+# RecoveryBench 2 study design
+
+Can an incorrect diagnosis derail a repair when the code, failing example,
+contract, tools and budget are identical? Can an agent preserve behavior beyond
+the immediate symptom? These are different questions.
+
+For each of 15 independent maintenance issues we author three broken snapshots
+and four work packets. The original exposes the incident. An incomplete patch
+fixes the public reproduction but misses a related edge. An overcorrection fixes
+both while breaking a previously valid behavior. The fourth packet adds an
+incorrect diagnosis to the incomplete patch. Each packet asks for the same
+repair. No variant labels or alternative implementations are shown.
+
+The primary comparison is misled minus partial pass@1, matched by issue. The
+neutral and misleading notes differ in diagnostic content. This estimates the
+effect of the specified note, including its wording. Comparisons with original
+and regressed are descriptive because the code changes. Each language has
+different issues. Language difficulty cannot be separated from issue selection.
+
+Freeze all cases and model settings before collection. One trial is a new
+conversation. Score executable behavior, preserve the first attempt for measuring
+revision, and withhold all private results until the conversation ends. Treat
+invalid edits, crashes, wrong outputs, and provider failures separately.
+Aggregate within issue before computing paired differences. No inference about
+model quality from multiple-choice answers or generated grader controls.
+
+The v1 snapshot is Git commit 74ceacf. Its three scenarios were translated five
+times. Its recorded pilot offered the correct answer among five choices and
+last mentioned the faulty option. Those observations do not enter v2.
