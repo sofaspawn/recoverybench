@@ -23,7 +23,9 @@ class SuiteTest(unittest.TestCase):
             checks = issue(task).tests()
             self.assertGreater(len(checks), 100)
             self.assertEqual(len(set(s for s, _ in checks.values())), len(checks))
-            self.assertEqual(list(checks)[:4], ["incident", "smoke", "edge", "preserve"])
+            self.assertEqual(
+                list(checks)[:4], ["incident", "smoke", "edge", "preserve"]
+            )
 
     def test_blind(self):
         self.assertEqual(len(set(tasks())), 60)
