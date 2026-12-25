@@ -2,7 +2,7 @@
 import json
 from pilot.archive import load, paths
 from pilot.local import SITES, site
-from suite import ROOT, issue, packet, tasks
+from suite import ROOT, issue, packet, source, tasks
 
 DOCS = ROOT / "docs"
 NAMES = {
@@ -23,6 +23,7 @@ def catalog():
         spec = issue(task)
         yield dict(id=prefix, lang=lang, name=NAMES[name], contract=spec.contract,
                    examples=packet(task)["examples.txt"], note=spec.diagnosis,
+                   starts={s:source(f"{prefix}-{s}") for s in ("original","partial","regressed")},
                    original=site(task).strip() if prefix in SITES else None)
 
 
