@@ -21,18 +21,18 @@ def issue(task):
     return CATALOG[lang][name]
 
 
-def source(task,reference=False):
+def source(task, reference=False):
     issue(task)
-    lang,name,state = task.split("-")
+    lang, name, state = task.split("-")
     variant = "R" if reference else STATES[state]
     lines = []
-    for line in (ROOT/"cases"/f"{name}.{LANG[lang]}.in").read_text().splitlines():
+    for line in (ROOT / "cases" / f"{name}.{LANG[lang]}.in").read_text().splitlines():
         if line.startswith("@"):
-            mask,line = line[1:].split("|",1)
+            mask, line = line[1:].split("|", 1)
             if variant not in mask:
                 continue
         lines.append(line)
-    return "\n".join(lines)+"\n"
+    return "\n".join(lines) + "\n"
 
 
 def executable(task,code):
