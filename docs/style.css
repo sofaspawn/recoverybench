@@ -69,3 +69,37 @@ pre{background:#0a0d0b;padding:12px;border-left:2px solid #42554a;white-space:pr
 .status{font:12px var(--mono);margin:16px 0 -7px}
 #method{max-width:760px}
 #method p{font-size:16px;line-height:1.7}
+@media(max-width:850px){
+  .distribution,.legend{display:none}
+  .filters{margin:0;width:100%}
+  .intro{padding:35px 0}
+  nav{gap:16px}
+  .brand small{display:none}
+}
+@media(max-width:650px){
+  nav{flex-wrap:wrap;gap:0 22px;justify-content:space-between;padding-top:12px}
+  nav a{padding:12px 0}
+  .brand{width:70%;padding:3px 0}
+  .repo{order:0;border:none;padding:0}
+  nav a:not(.brand,.repo){order:1}
+  .intro:before{opacity:.5}
+  .actions{gap:15px;flex-wrap:wrap;font-size:12px}
+  #copy{font-size:12px}
+  h1{margin:20px 0 10px}
+  .page{padding:26px 0}
+  h2{font-size:21px}
+  th,td{padding:13px 5px}
+  th,th button{font-size:10px;letter-spacing:0}
+  td,td:nth-child(2) button{font-size:12px}
+  .counts{display:none}
+  .filters select{min-width:0;max-width:55%}
+  summary{flex-wrap:wrap;font-size:14px;gap:7px}
+  summary span{min-width:72px;font-size:11px}
+  .tag{font-size:10px;letter-spacing:1px}
+  .hint,footer{font-size:11px}
+  #detail{padding:12px}
+}
+@media(max-width:380px){
+  th:first-child,td:first-child{display:none}
+  td:nth-child(2) button{text-align:left;white-space:normal}
+}
