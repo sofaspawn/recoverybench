@@ -33,6 +33,8 @@ def version():
             "grading.py",
             "images.lock",
             "Cargo.lock",
+            "human.py",
+            "analysis.py",
             "src/main.rs",
         )
     ]
