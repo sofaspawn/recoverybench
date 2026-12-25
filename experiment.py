@@ -143,7 +143,7 @@ def trial(folder, task, model, attempt, endpoint, call=request):
     )
 
 
-def run(folder, models, attempts, selected, endpoint, seed=42):
+def run(folder, models, attempts, selected, endpoint, seed=42, call=request):
     if (
         not models
         or attempts < 1
@@ -180,7 +180,7 @@ def run(folder, models, attempts, selected, endpoint, seed=42):
         dest = folder / str(i) / t / str(a)
         if not (dest / "result.json").exists():
             print(models[i], t, a, flush=True)
-            trial(dest, t, models[i], a, endpoint)
+            trial(dest, t, models[i], a, endpoint, call)
 
 
 def replay(folder):
