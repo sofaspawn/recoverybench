@@ -35,3 +35,16 @@ def chart(results, pilot=False):
                 )
         html.append("</section>")
     return "\n".join(html)
+
+
+def pilot_report():
+    results={}
+    for path in paths():
+        rows=load(path)
+        wins=[sum(row["outcome"]=="pass" for row in rows[i:i+5])
+              for i in range(0,len(rows),5)]
+        result={f"pass@{k}":mean(pass_at(5,c,k) for c in wins) for k in (1,5)}
+        result["outcomes"]=dict(Counter(r["outcome"] for r in rows))
+        result["misled_minus_partial"]=mean(wins[1::2])/5-mean(wins[::2])/5
+        results[path.stem]=result
+    return results
