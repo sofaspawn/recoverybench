@@ -19,3 +19,9 @@ class LocalizedRepairTest(unittest.TestCase):
             repaired=source(task,True).splitlines()
             replacement=repaired[original.index(site(task))]
             self.assertEqual(edit(task,replacement),source(task,True))
+
+    def test_frozen_prompts(self):
+        import hashlib
+        prompts="".join(prompt(f"{p}-{s}") for p in SITES for s in ("partial","misled"))
+        self.assertEqual(hashlib.sha256(prompts.encode()).hexdigest(),
+                         "440c4cfe452eb473e507e17f25599bec261e23815255e94f08b5ec54d0544d8d")
