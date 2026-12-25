@@ -12,3 +12,14 @@ def main():
     def local(endpoint, name, messages):
         return llm.create_chat_completion(messages=messages, max_tokens=512,
                                           temperature=0.6, seed=731)
+
+    for task in ("python-feed-partial", "python-feed-misled"):
+        dest = ROOT/"build"/"smoke"/task
+        trial(dest, task, model, 0, "local", local)
+        result = replay(dest)
+        print(task, result["passed"], result["failed"][:4], flush=True)
+    llm.close()
+
+
+if __name__ == "__main__":
+    main()
