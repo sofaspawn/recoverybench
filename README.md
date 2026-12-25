@@ -54,3 +54,19 @@ answers and private tests. The runner mounts a single source file read-only,
 disables networking and limits time, processes, CPUs and memory. It compares
 output on the host. Use a disposable worker for untrusted code. TypeScript runs
 with Node's erasable syntax support without static type checking.
+
+## Run a free-form study
+
+Use a Chat Completions-compatible endpoint supporting temperature 0.6, a
+4,096-token output cap and plain JSON replies. Supply exact snapshot IDs and
+put any API key in BENCH_API_KEY. Use an endpoint URL without secrets. The
+following command uses shell variables and sends up to 3,000 requests for five
+models. Check provider prices first. Limit a dry run with
+`--attempts 1 --tasks python-feed-partial python-feed-misled`.
+
+```sh
+./bench run runs/main --endpoint "$ENDPOINT" --models "$A" "$B" "$C" "$D" "$E" --attempts 5
+./bench report runs/main
+./bench report runs/main --html > runs/main/report.html
+./bench replay runs/main/0/python-feed-partial/0
+```
