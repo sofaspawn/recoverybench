@@ -24,13 +24,13 @@ def benchmark_scan():
     result = {"exact_start_duplicates": scan()["duplicates"], "threshold": 0.65}
     signatures = {
         "prompt": {k: shingles(v.lower()) for k, v in ISSUES.items()},
-        "code": {t: shingles(source(t)) for t in tasks()},
+        "code": {t: shingles(source(t)) for t in tasks() if not t.endswith("-misled")},
     }
     signatures["code"].update(
         {
-            t.replace("-clean", "-reference"): shingles(source(t, True))
+            t.replace("-original", "-reference"): shingles(source(t, True))
             for t in tasks()
-            if t.endswith("-clean")
+            if t.endswith("-original")
         }
     )
     for url, expected in DATA:
