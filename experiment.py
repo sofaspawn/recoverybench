@@ -14,7 +14,7 @@ from suite import ROOT, packet, source
 
 PROMPT = """Repair this program. You have two submissions. The first is run against
 the visible examples, then you can revise. Only the second is scored. Each reply
-must be a JSON object with keys source (complete file string), complete (boolean
+must be a JSON object with keys source (complete editable module only, without driver or package wrapper), complete (boolean
 claim that the issue is resolved), and confidence (probability from 0 to 1).
 Use no Markdown. The runtime is Python 3.13, Go 1.24, Rust 2021, C++20 or Node
 24 erasable TypeScript, according to the supplied file extension."""
