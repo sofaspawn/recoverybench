@@ -83,3 +83,18 @@ See the [study design](DESIGN.md) for the paired estimator, confidence intervals
 calibration and contamination limits. The v1 multiple-choice experiment is
 archived under [legacy](legacy/README.md). Use commit `74ceacf` for its original
 commands. Its results are excluded from this version.
+
+## Human baseline protocol
+
+No developer results have been collected. Recruit consenting developers familiar
+with their assigned language. Number participants from zero per language.
+Use `./bench assign runs/humans/py0 python 0` for three blinded tasks. Each
+block of four people covers all four conditions once per issue. Give out only
+the numbered packet folders, one at a time. Keep private.json with the evaluator.
+
+Allow an editor, compiler and examples for 20 minutes per task without AI help.
+Return the edited module, even at timeout, and a submission.json such as
+`{"seconds":420,"complete":true,"confidence":0.75}` in each folder. Run
+`./bench collect runs/humans/py0` and `./bench humans runs/humans` to score and
+aggregate. Report participant counts, task coverage, time and success separately
+from model scores because the tools and time limits differ.
