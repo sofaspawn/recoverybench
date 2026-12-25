@@ -70,4 +70,7 @@ def benchmark_scan():
 
 
 if __name__ == "__main__":
-    print(json.dumps(benchmark_scan(), indent=2))
+    observed = benchmark_scan()
+    print(json.dumps(observed, indent=2))
+    if observed != json.loads((ROOT / "evidence/overlap.json").read_text()):
+        raise ValueError("Public corpus overlap changed. Inspect the new matches.")
