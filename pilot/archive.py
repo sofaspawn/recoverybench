@@ -1,7 +1,6 @@
 """Each JSONL row is one arm, with attempts in seed order."""
 import json
-from pilot.score import paths, read, replay
-from suite import ROOT
+from pilot.score import paths, validate, replay
 
 
 def freeze(rows):
@@ -10,5 +9,5 @@ def freeze(rows):
 
 
 def load(path):
-    return [row for line in path.with_suffix(".jsonl").read_text().splitlines()
-            for row in json.loads(line)]
+    return validate([row for line in path.with_suffix(".jsonl").read_text().splitlines()
+            for row in json.loads(line)])
