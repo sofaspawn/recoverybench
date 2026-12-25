@@ -92,3 +92,36 @@ function inspect(model) {
   };
   cell.onchange();
 }
+
+function catalog() {
+  $("catalog").innerHTML = study.issues.filter(x => !$("language").value || $("language").value===x.lang)
+    .map(x => `<details><summary><span>${languages[x.lang]}</span> ${html(x.name)}
+      ${x.original?'<small class="tag">Pilot</small>':""}</summary>
+      <p>${html(x.contract)}</p><pre>${html(x.examples.trim())}</pre>
+      <p>Misleading handoff · ${html(x.note)}</p>
+      <pre>./bench export ${x.id}-partial build/${x.id}</pre>
+      ${x.original?`<a href="#results" data-filter="${x.id}">View pilot results →</a>`:""}
+    </details>`).join("");
+  document.querySelectorAll("[data-filter]").forEach(link => {
+    link.onclick = () => {
+      $("issue").value = link.dataset.filter;
+      $("arm").value = "";
+      selected = null;
+      ranking();
+    };
+  });
+}
+for (const item of study.issues.filter(i=>i.original)) $("issue").add(new Option(label(item),item.id));
+for (const [key,name] of Object.entries(languages)) $("language").add(new Option(name,key));
+$("language").onchange = catalog;
+$("issue").onchange = $("arm").onchange = ranking;
+$("legend").innerHTML = Object.values(outcomes).map(([name,color]) =>
+  `<span><i style="--color:${color}"></i>${name}</span>`).join("");
+document.querySelectorAll("[data-sort]").forEach(btn => {
+  btn.onclick = () => {
+    const key = btn.dataset.sort;
+    direction = key===sort ? -direction : key==="name" ? 1 : -1;
+    sort = key;
+    ranking();
+  };
+});
