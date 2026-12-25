@@ -22,6 +22,9 @@ def savepoints():
 
 
 def records():
+    yield '  a ," b ",,,c', "  a | b |||c"
+    yield '"Alice, ""A""",Bob', 'Alice, "A"|Bob'
+    yield '"",', "|"
     for fields in product(["","id","a,b",'a"b','"'],repeat=3):
         buf=StringIO()
         csv.writer(buf).writerow(fields)
