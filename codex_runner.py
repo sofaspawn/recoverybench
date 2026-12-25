@@ -19,3 +19,22 @@ def check_login():
                             capture_output=True, text=True, timeout=20)
     if status.returncode or "Logged in using ChatGPT" not in status.stdout + status.stderr:
         raise SystemExit("Sign into Codex with ChatGPT first. API-key login is disabled here.")
+
+
+def codex_request(endpoint, model, messages):
+    prompt = ("Answer the last user turn in the JSON transcript below. "
+              "Use only this transcript. Do not use tools. Return the requested JSON only.\n"
+              + json.dumps(messages))
+    with tempfile.TemporaryDirectory() as folder:
+        answer = Path(folder) / "answer.json"
+        args = ["codex", "exec", "--ephemeral", "--ignore-user-config",
+                "--sandbox", "read-only", "--skip-git-repo-check",
+                "-c", 'forced_login_method="chatgpt"', "-c", 'web_search="disabled"',
+                "--disable", "shell_tool", "--disable", "apps", "--disable", "plugins",
+                "--disable", "multi_agent", "--output-last-message", str(answer)]
+        if model != "codex-default":
+            args.extend(["--model", model])
+        subprocess.run([*args, "-"], cwd=folder, input=prompt, text=True,
+                       env=account_env(), stdout=subprocess.DEVNULL, check=True, timeout=600)
+        content = answer.read_text()
+    return {"choices": [{"message": {"content": content}}]}
