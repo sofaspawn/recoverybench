@@ -1,0 +1,25 @@
+#include <sstream>
+#include <string>
+
+std::string solve(const std::string& line) {
+    std::istringstream input(line);
+    std::string chunk, payload, output;
+    bool pending = false;
+    while (input >> chunk) {
+@O|        if (pending) payload += '~';
+@O|        pending = false;
+        for (char ch : chunk) {
+            if (pending && ch == '_') {
+@G|                if (!payload.empty()) output += "[" + payload + "]";
+@OPR|                output += "[" + payload + "]";
+                payload.clear();
+                pending = false;
+                continue;
+            }
+@OGR|            if (pending) payload += '~';
+            pending = ch == '~';
+            if (!pending) payload += ch;
+        }
+    }
+    return output.empty() ? "-" : output;
+}

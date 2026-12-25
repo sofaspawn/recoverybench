@@ -1,0 +1,19 @@
+#include <algorithm>
+#include <sstream>
+#include <string>
+#include <vector>
+
+std::string solve(const std::string& line) {
+    std::istringstream input(line);
+    std::vector<int> samples;
+    int value;
+    while (input >> value) samples.push_back(value);
+    std::sort(samples.begin(), samples.end());
+    auto mid = samples.size() / 2;
+@O|    return std::to_string(samples[mid]);
+@PGR|    if (samples.size() % 2) return std::to_string(samples[mid]);
+@PGR|    long long sum = static_cast<long long>(samples[mid-1]) + samples[mid];
+@P|    return std::to_string(sum / 2);
+@G|    return std::to_string(sum / 2 - (sum < 0));
+@R|    return std::to_string(sum / 2 - (sum % 2 < 0));
+}
