@@ -86,7 +86,10 @@ def summarize(rows):
             metrics["paired_delta"][state] = dict(
                 pairs=len(deltas),
                 delta=mean(deltas),
-                descriptive_95=[boot[49], boot[1949]],
+                better=sum(d>0 for d in deltas),
+                worse=sum(d<0 for d in deltas),
+                tied=deltas.count(0),
+                descriptive_95=[boot[49], boot[1949]] if len(deltas)>1 else None,
             )
     metrics["calibration"] = {
         t: dict(
