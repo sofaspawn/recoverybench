@@ -11,3 +11,17 @@ def freeze(rows):
 def load(path):
     return validate([row for line in path.with_suffix(".jsonl").read_text().splitlines()
             for row in json.loads(line)])
+
+
+def verify():
+    for path in paths():
+        rows=load(path)
+        expected=[r["outcome"] for r in rows]
+        actual=[r["outcome"] for r in replay(rows)]
+        if actual!=expected:
+            raise ValueError(f"Pilot grading changed for {path.name}")
+        print(path.stem, len(rows), "outcomes reproduced", flush=True)
+
+
+if __name__=="__main__":
+    verify()
