@@ -25,3 +25,26 @@
       <a href="#tasks">Explore 60 tasks →</a>
     </div>
   </section>
+  <section id="results" class="page">
+    <div class="heading"><h2>Leaderboard</h2><span class="tag">Single-line pilot</span>
+      <div class="filters">
+        <select id="issue" aria-label="Pilot issue"><option value="">All pilot issues</option></select>
+        <select id="arm" aria-label="Handoff"><option value="">Both handoffs</option><option value="partial">Neutral</option><option value="misled">Misleading</option></select>
+      </div>
+    </div>
+    <p class="lede" id="scope"></p>
+    <div class="board">
+      <table aria-label="Model results">
+        <thead><tr>
+          <th>#</th><th><button data-sort="name">Model</button></th>
+          <th><button data-sort="one">Pass@1</button></th>
+          <th><button data-sort="five">Pass@5</button></th>
+          <th class="counts">Solved</th><th class="distribution">Edit outcomes</th><th></th>
+        </tr></thead>
+        <tbody id="ranks"></tbody>
+      </table>
+    </div>
+    <div class="legend" id="legend"></div>
+    <p class="hint">Select a model to inspect its edits. <a href="#method">How scoring works ↗</a></p>
+    <section id="detail" hidden></section>
+  </section>
