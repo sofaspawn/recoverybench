@@ -31,3 +31,15 @@ def replay(rows):
                             else "unchanged" if row["text"].strip()==site(task).strip()
                             else "hidden" if result["visible"] else "visible")
     return rows
+
+
+def paths():
+    return [ROOT/"pilot"/(Path(url).stem+".json")
+            for url in (ROOT/"pilot/models.txt").read_text().splitlines()]
+
+
+if __name__=="__main__":
+    for path in paths():
+        rows=replay(read(path))
+        print(path.stem,"".join(r["outcome"][0] for r in rows),flush=True)
+        (ROOT/"build"/path.name).write_text(json.dumps(rows,indent=2))
