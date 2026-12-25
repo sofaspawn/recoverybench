@@ -66,11 +66,11 @@ def summarize(rows):
             for name, ts in by(rates, lambda t: t.split("-")[index]).items()
         }
     metrics["paired_delta"] = {}
-    for state in ("partial", "misleading", "regressed"):
+    for state in ("misled", "original", "regressed"):
         deltas = [
-            p - rates[t.rsplit("-", 1)[0] + "-clean"]
+            p - rates[t.rsplit("-", 1)[0] + "-partial"]
             for t, p in rates.items()
-            if t.endswith("-" + state) and t.rsplit("-", 1)[0] + "-clean" in rates
+            if t.endswith("-" + state) and t.rsplit("-", 1)[0] + "-partial" in rates
         ]
         if deltas:
             rng = random.Random(42)
