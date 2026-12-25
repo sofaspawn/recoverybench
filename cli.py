@@ -16,6 +16,11 @@ from suite import ROOT, tasks, packet, source, LANG
 def main():
     parser = argparse.ArgumentParser(description="RecoveryBench")
     sub = parser.add_subparsers(dest="cmd", required=True)
+    codex = sub.add_parser("codex", help="Run a paired study with ChatGPT login")
+    codex.add_argument("folder", type=Path)
+    codex.add_argument("--model", default="codex-default")
+    codex.add_argument("--attempts", type=int, default=1)
+    codex.add_argument("--scope", choices=("demo", "pairs", "all"), default="demo")
     sub.add_parser("pilot-report").add_argument("--html", action="store_true")
     for label in (
         "list",
@@ -81,6 +86,17 @@ def main():
         result = grade(a.task, a.path.read_text(), a.visible)
         print(json.dumps(result, indent=2))
         return int(not result["passed"])
+    elif a.cmd == "codex":
+        from codex_runner import check_login, codex_request
+
+        check_login()
+        selected = tasks()
+        if a.scope != "all":
+            selected = [t for t in selected if t.endswith(("-partial", "-misled"))]
+        if a.scope == "demo":
+            selected = [t for t in selected if t.startswith("python-feed-")]
+        print(f"Up to {2 * len(selected) * a.attempts} Codex calls using your ChatGPT allowance.")
+        run(a.folder, [a.model], a.attempts, selected, "codex://chatgpt", call=codex_request)
     elif a.cmd == "run":
         run(a.folder, a.models, a.attempts, a.tasks, a.endpoint)
     elif a.cmd == "assign":

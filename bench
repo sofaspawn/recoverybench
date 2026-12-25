@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")"
 case "${1:-}" in
-    audit|run|grade|replay|collect|test|pilot|pilot-replay) cargo build --quiet --locked ;;
+    audit|run|codex|grade|replay|collect|test|pilot|pilot-replay) cargo build --quiet --locked ;;
 esac
 case "${1:-}" in
     public-scan) exec python3 public_scan.py ;;
