@@ -26,3 +26,21 @@ and `./bench pilot-replay` to regrade their source. For new inference use
 grades to build/*.json. The JSONL archives are preserved. Different CPU kernels
 can change sampled output. The two-turn plumbing check is available separately
 with `build/native/bin/python -m pilot.smoke` after model setup.
+
+## Observed results
+
+| Local model (Q4_K_M) | Correct / 50 | pass@1 | pass@5 |
+|---|---:|---:|---:|
+| Qwen2.5-Coder 0.5B | 0 | 0% | 0% |
+| Qwen2.5 0.5B | 0 | 0% | 0% |
+| SmolLM2 135M | 0 | 0% | 0% |
+| SmolLM2 360M | 0 | 0% | 0% |
+| Qwen2.5-Coder 1.5B | 11 | 22% | 40% |
+
+Each pass@5 denominator is ten issue/handoff cells. Across 250 attempts,
+100 could not execute, 65 repeated the faulty line, 46 failed a public example,
+28 changed the line and passed public checks but failed private checks, and 11
+passed. The fifth model was added after seeing poor early performance, so it
+is exploratory. It solved the Go limiter seven times and Rust preview four times.
+The neutral arm had 6/25 wins and the misleading arm 5/25. One changed outcome
+on five issues is insufficient to establish a diagnostic effect.
