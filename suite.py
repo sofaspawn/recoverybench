@@ -37,7 +37,7 @@ def source(task,reference=False):
 
 def executable(task,code):
     lang=task.split("-")[0]
-    driver=(ROOT/"cases"/f"driver.{LANG[lang]}").read_text()
+    driver=(ROOT/"cases"/f"driver.{LANG[lang]}.in").read_text()
     return driver.replace("MODULE",code)
 
 
