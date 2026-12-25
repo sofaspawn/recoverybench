@@ -35,3 +35,22 @@ or API keys. Allow several minutes for cold Go builds.
 | `./bench public-scan` | Lexical overlap against 1,138 HumanEval and MBPP records |
 | `./bench pilot-replay` | Rebuild and regrade the archived edits |
 | `./bench pilot-report` | Summarize localized repair outcomes without inference |
+
+## Try one repair
+
+```sh
+./bench export python-feed-partial build/feed
+./bench grade python-feed-partial build/feed/module.py --visible
+./bench grade python-feed-partial build/feed/module.py
+```
+
+The second command passes. The third returns status 1 because an event ID can
+decrease when its timestamp increases. Edit the module and rerun the third command.
+To inspect a known-good solution, use `./bench reference python-feed-partial`.
+Use a new folder for each export. Drivers insert the editable code at MODULE.
+
+Only send the exported files to a solver. The entire source tree contains
+answers and private tests. The runner mounts a single source file read-only,
+disables networking and limits time, processes, CPUs and memory. It compares
+output on the host. Use a disposable worker for untrusted code. TypeScript runs
+with Node's erasable syntax support without static type checking.
