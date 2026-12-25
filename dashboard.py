@@ -40,3 +40,19 @@ def snapshot():
 def data_script():
     raw = json.dumps(snapshot(), ensure_ascii=False, separators=(",", ":"))
     return "const study = " + raw.replace("<", "\\u003c") + ";\n"
+
+
+def bundle():
+    html = (DOCS/"index.html").read_text()
+    for tag, name in (("style","style.css"),("script","data.js"),("script","app.js")):
+        link = f'<script src="{name}"></script>' if tag=="script" else f'<link rel="stylesheet" href="{name}">'
+        html = html.replace(link, f"<{tag}>{(DOCS/name).read_text()}</{tag}>")
+    return html.replace('<img src="wordmark.svg" alt="RecoveryBench">', (DOCS/"wordmark.svg").read_text())
+
+
+if __name__ == "__main__":
+    (DOCS/"data.js").write_text(data_script())
+    output = ROOT/"build"/"recoverybench.html"
+    output.parent.mkdir(exist_ok=True)
+    output.write_text(bundle())
+    print(output)

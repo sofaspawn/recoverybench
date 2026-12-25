@@ -24,6 +24,7 @@ def main():
     sub.add_parser("pilot-report").add_argument("--html", action="store_true")
     for label in (
         "list",
+        "dashboard",
         "test",
         "audit",
         "pilot",

@@ -5,6 +5,7 @@ case "${1:-}" in
     audit|run|codex|grade|replay|collect|test|pilot|pilot-replay) cargo build --quiet --locked ;;
 esac
 case "${1:-}" in
+    dashboard) exec python3 dashboard.py ;;
     public-scan) exec python3 public_scan.py ;;
     verify)
         ./bench test
