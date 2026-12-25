@@ -1,4 +1,5 @@
 """Replay every distinct proposed module in its language container."""
+
 import json
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
@@ -8,7 +9,7 @@ from suite import ROOT
 
 
 def read(path):
-    rows=json.loads(path.read_text())
+    rows = json.loads(path.read_text())
     return validate(rows)
 
 
@@ -50,12 +51,14 @@ def replay(rows):
 
 
 def paths():
-    return [ROOT/"pilot"/(Path(url).stem+".json")
-            for url in (ROOT/"pilot/models.txt").read_text().splitlines()]
+    return [
+        ROOT / "pilot" / (Path(url).stem + ".json")
+        for url in (ROOT / "pilot/models.txt").read_text().splitlines()
+    ]
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     for path in paths():
-        rows=replay(read(path))
-        print(path.stem,"".join(r["outcome"][0] for r in rows),flush=True)
-        (ROOT/"build"/path.name).write_text(json.dumps(rows,indent=2))
+        rows = replay(read(path))
+        print(path.stem, "".join(r["outcome"][0] for r in rows), flush=True)
+        (ROOT / "build" / path.name).write_text(json.dumps(rows, indent=2))
