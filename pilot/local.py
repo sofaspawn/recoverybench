@@ -1,27 +1,30 @@
 """Diagnostic with fault localization supplied. No candidate answers in the prompt."""
+
 import json
 from pathlib import Path
 from suite import ROOT, packet, source
 
 # Fixed before inference. Each partial implementation has a one-line correction.
 SITES = {
-    "python-feed":"remaining = ",
-    "rust-preview":"if text.len() ",
-    "cpp-blocks":"return (offset ",
-    "typescript-forms":"return decodeURIComponent(",
-    "go-limiter":"for len(recent) ",
+    "python-feed": "remaining = ",
+    "rust-preview": "if text.len() ",
+    "cpp-blocks": "return (offset ",
+    "typescript-forms": "return decodeURIComponent(",
+    "go-limiter": "for len(recent) ",
 }
 
 
 def site(task):
-    marker=SITES[task.rsplit("-",1)[0]]
-    line,=[s for s in source(task).splitlines() if s.strip().startswith(marker)]
+    marker = SITES[task.rsplit("-", 1)[0]]
+    (line,) = [s for s in source(task).splitlines() if s.strip().startswith(marker)]
     return line
 
 
-def edit(task,text):
-    line=site(task)
-    return source(task).replace(line,line[:len(line)-len(line.lstrip())]+text.strip(),1)
+def edit(task, text):
+    line = site(task)
+    return source(task).replace(
+        line, line[: len(line) - len(line.lstrip())] + text.strip(), 1
+    )
 
 
 def prompt(task):
@@ -91,5 +94,5 @@ def generate(only=None):
         llm.close()
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     generate()
