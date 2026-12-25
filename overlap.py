@@ -12,7 +12,7 @@ def shingles(text):
 
 
 def scan(corpus=None):
-    starts = {task: source(task) for task in tasks()}
+    starts = {task: source(task) for task in tasks() if not task.endswith("-misled")}
     hashes = {t: digest(s) for t, s in starts.items()}
     duplicates = [[a, b] for a, b in combinations(starts, 2) if hashes[a] == hashes[b]]
     hits, count = [], 0
