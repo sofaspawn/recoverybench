@@ -48,3 +48,26 @@
     <p class="hint">Select a model to inspect its edits. <a href="#method">How scoring works ↗</a></p>
     <section id="detail" hidden></section>
   </section>
+  <section id="tasks" class="page" hidden>
+    <div class="heading"><h2>Task explorer</h2>
+      <div class="filters"><select id="language" aria-label="Language"><option value="">All languages</option></select></div>
+    </div>
+    <p class="lede">15 issues × 4 starting conditions. Expand an issue to read the contract and the incorrect diagnosis.</p>
+    <div id="catalog"></div>
+  </section>
+  <section id="method" class="page" hidden>
+    <h2>One changed variable</h2>
+    <p>Start two fresh conversations with the same incomplete fix. One developer says they have no diagnosis. The other suggests a plausible but wrong cause. Compare submitted code on identical checks.</p>
+    <h3>Full benchmark</h3>
+    <p>Each of 15 issues also has an original bug and a regressed fix. Models write a complete module, see two public examples run, then revise once. The final answer must pass every check. The full study and the developer baseline are still open.</p>
+    <h3>What the leaderboard measures</h3>
+    <p>The pilot supplies the faulty line on five issues. Five local models each get five attempts per handoff. All use Q4_K_M weights. Identical edits share a grade and still count as separate attempts.</p>
+    <p><strong>Pass@1</strong> is the fraction of attempts that pass. <strong>Pass@5</strong> is the fraction of issue and handoff combinations solved at least once. “Solved” counts passing edits out of all attempts in the current selection.</p>
+    <p>The 1.5B model was added after four smaller models scored zero. It passed six neutral attempts and five misleading ones. That difference is too small to establish a handoff effect.</p>
+  </section>
+</main>
+<footer>RecoveryBench 2 <a href="https://github.com/sofaspawn/regbench/blob/main/DESIGN.md">Study design ↗</a></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
