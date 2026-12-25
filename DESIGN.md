@@ -43,3 +43,20 @@ also fail at least one separately generated input. The reference must pass
 every input. The word partial only describes the incident. A patch can fix that
 incident and still fail more sessions than the original. See [observed control
 counts](evidence/controls.jsonl).
+
+## Estimation
+
+For n attempts with c successes, estimate pass@k as
+`1 - choose(n-c,k) / choose(n,k)`. Average within each issue and condition
+before comparing conditions. Report the number of matched issues. Unmatched
+arms contribute to descriptive rates only. The reported 95% intervals use
+2,000 seeded bootstrap draws of paired issue differences. They describe
+variation across these issues and do not capture all sampling uncertainty.
+In particular, identical outcomes can produce a zero-width interval even when
+there is little information. Report ties and both directions of change.
+
+A draft is recovered when it fails the full suite and the final submission
+passes. Spoilage is the reverse transition. Regression counts any newly failing
+session among programs that ran successfully relative to their own start.
+False completion is conditional on a positive claim. Brier loss excludes invalid
+confidence reports. Empty denominators produce null.
