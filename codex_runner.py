@@ -1,0 +1,21 @@
+"""Use the installed CLI's ChatGPT login for a separate Codex evaluation."""
+import json
+import os
+import subprocess
+import tempfile
+from pathlib import Path
+
+
+def account_env():
+    env = os.environ.copy()
+    for key in ("CODEX_API_KEY", "OPENAI_API_KEY", "BENCH_API_KEY", "OPENAI_BASE_URL",
+                "CODEX_ACCESS_TOKEN", "OPENAI_ORG_ID", "OPENAI_PROJECT_ID"):
+        env.pop(key, None)
+    return env
+
+
+def check_login():
+    status = subprocess.run(["codex", "login", "status"], env=account_env(),
+                            capture_output=True, text=True, timeout=20)
+    if status.returncode or "Logged in using ChatGPT" not in status.stdout + status.stderr:
+        raise SystemExit("Sign into Codex with ChatGPT first. API-key login is disabled here.")
